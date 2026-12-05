@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<title>JLPT N4 練習 · Latihan Soal</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#2b2b2b;--muted:#7a7a7a;--border:#e2ddd2;--ok:#2e7d32;--bad:#c62828;--accent:#c0392b;--btn:#e8e4da;--field:#fbfaf7;--opt:#faf8f3;--selbg:#e6ecf8;--selbd:#5b7bc0;--okbg:#e3f2e4;--badbg:#fbe3e1;--rt:#5b7bc0}
+body.dark{--bg:#1c1d21;--card:#26282d;--ink:#e9e7e3;--muted:#9a9ca4;--border:#3a3d44;--ok:#6fcf73;--bad:#ff6b66;--accent:#e06c5f;--btn:#35383f;--field:#202226;--opt:#2d2f35;--selbg:#2c3950;--selbd:#7d9be0;--okbg:#233d29;--badbg:#472627;--rt:#7d9be0}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.jp{font-family:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border);padding:8px 12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.15rem;color:var(--accent);flex:1;white-space:nowrap}
+button{font:inherit;color:var(--ink);background:var(--btn);border:0;border-radius:10px;padding:9px 13px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.accent{background:var(--accent);color:#fff}
+.tb{padding:6px 9px;font-size:.85rem}
+#zoomLbl{font-size:.8rem;min-width:2.8em;text-align:center}
+main{max-width:860px;margin:0 auto;padding:12px 12px 100px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:1.05rem}
+.sub{color:var(--muted);font-size:.88rem;margin:0 0 8px}
+.sec{color:var(--accent);font-weight:bold;margin:14px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.grid.g2{grid-template-columns:1fr 1fr}
+.grid button{background:var(--opt);border:1px solid var(--border);text-align:left;padding:10px;line-height:1.35}
+.grid button small{color:var(--muted)}
+select{font:inherit;background:var(--field);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:5px 8px;margin-left:6px}
+.warn{color:var(--bad);font-size:.88rem}
+#qTitle{font-weight:bold;font-size:.98rem;line-height:1.9}
+#qTitle small{font-weight:normal;color:var(--muted)}
+#qProg{color:var(--muted);font-size:.88rem}
+.bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin:6px 0 10px}
+#barFill{height:100%;width:0;background:var(--accent);transition:width .2s}
+#instrJp{line-height:2}
+.passage{white-space:pre-wrap;background:var(--field);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:1.08rem;line-height:2.1;max-height:45vh;overflow-y:auto;position:relative;margin-bottom:10px}
+.question{font-size:1.3rem;margin:6px 0 10px;line-height:2.1;word-break:break-all}
+.question.big{font-size:1.8rem}
+.u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.star{color:var(--accent);font-weight:bold}
+.cur{background:var(--selbg);color:var(--accent);font-weight:bold;border-radius:4px}
+rt{font-size:.5em;color:var(--rt);font-weight:normal}
+.opt{display:block;width:100%;text-align:left;background:var(--opt);border:1.5px solid var(--border);margin:7px 0;padding:10px 12px;font-size:1.1rem;line-height:2;border-radius:12px}
+.opt:disabled{opacity:1}
+.opt .n{color:var(--muted);margin-right:8px}
+.opt.sel{background:var(--selbg);border-color:var(--selbd)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.dim{color:var(--muted)}
+@media(hover:hover){.opt:not(:disabled):hover{border-color:var(--accent)}}
+#fb{margin-top:10px}
+#fbStatus{font-weight:bold;margin-bottom:6px}
+.fbtext{white-space:pre-wrap;background:var(--field);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.95rem}
+#qnav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--border);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center}
+#qTimer{flex:1;text-align:center;font-weight:bold;color:var(--accent)}
+.score{font-size:2rem;font-weight:bold;color:var(--accent)}
+.btnrow{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.rv{border-top:1px solid var(--border);padding:10px 0}
+.rvh{font-weight:bold;line-height:2}
+.ok{color:var(--ok)} .bad{color:var(--bad)}
+.expl{white-space:pre-wrap;color:var(--muted);font-size:.93rem}
+#resBreak{white-space:pre-wrap;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1 class="jp">JLPT N4 練習</h1>
+  <button class="tb" id="btnMenu" hidden>⌂ Menu</button>
+  <button class="tb jp" id="btnFuri"></button>
+  <button class="tb" id="btnZoomOut">A−</button>
+  <span id="zoomLbl"></span>
+  <button class="tb" id="btnZoomIn">A+</button>
+  <button class="tb" id="btnTheme"></button>
+</header>
+<main>
+  <section id="scr-menu"></section>
+  <section id="scr-quiz" hidden>
+    <div id="qTitle" class="jp"></div>
+    <div id="qProg"></div>
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="card">
+      <div id="instrJp" class="jp"></div>
+      <div id="instrId" class="sub" style="font-style:italic"></div>
+      <div id="passage" class="passage jp" hidden></div>
+      <div id="question" class="question jp"></div>
+      <div id="opts"></div>
+      <div id="fb" hidden>
+        <div id="fbStatus"></div>
+        <div class="fbtext"><b>Pembahasan</b>
+<span id="fbText"></span></div>
+      </div>
+    </div>
+  </section>
+  <section id="scr-result" hidden>
+    <div class="card">
+      <div id="resScore" class="score"></div>
+      <div id="resSub"></div>
+      <div id="resBreak" class="sub jp"></div>
+      <div class="btnrow">
+        <button id="btnRetry">↻ Latih ulang yang salah</button>
+        <button class="accent" id="btnHome">⌂ Kembali ke menu</button>
+      </div>
+    </div>
+    <div class="card"><h2>Pembahasan soal yang salah</h2><div id="review"></div></div>
+  </section>
+</main>
+<nav id="qnav" hidden>
+  <button id="btnPrev">◀</button>
+  <button id="btnEnd">Selesai</button>
+  <span id="qTimer"></span>
+  <button id="btnNext" class="accent">Berikutnya ▶</button>
+</nav>
+
+<script>
+/* ==========================================================================
+   JLPT N4 練習 — versi HTML (untuk HP/browser)
+   Semua soal adalah soal latihan buatan (bukan soal resmi JLPT).
+   Format baris: soal | jawaban benar | pengecoh 1 | pengecoh 2 | pengecoh 3 | pembahasan
+   [[...]] = bagian bergaris bawah, （　　） = bagian kosong
+   ========================================================================== */
+
+const KANJI_YOMI = `
+明日の朝、七時に[[出発]]します。|しゅっぱつ|しゅうぱつ|しゅっぱち|しゅぱつ|出発 (shuppatsu) = keberangkatan. 「Besok pagi saya berangkat pukul tujuh.」 Perhatikan っ kecil dan akhiran つ.
+この町は[[交通]]がとても便利です。|こうつう|こうづう|こつう|こうつ|交通 (koutsuu) = lalu lintas, transportasi. 「Transportasi di kota ini sangat praktis.」 Kedua suku kata memakai vokal panjang.
+父は車の[[運転]]が上手です。|うんてん|うんでん|うんどう|うってん|運転 (unten) = mengemudi. 「Ayah pandai menyetir mobil.」 うんどう adalah 運動 (olahraga).
+大学で日本の文化を[[研究]]しています。|けんきゅう|けんきゅ|げんきゅう|けんきょう|研究 (kenkyuu) = penelitian. 「Saya meneliti budaya Jepang di universitas.」
+午後三時から[[会議]]があります。|かいぎ|かいき|がいぎ|かいぐ|会議 (kaigi) = rapat. 「Ada rapat mulai pukul tiga sore.」
+先生の[[説明]]はとても分かりやすかったです。|せつめい|せいめい|せつみょう|ぜつめい|説明 (setsumei) = penjelasan. 「Penjelasan guru sangat mudah dipahami.」
+旅行の[[準備]]はもうできましたか。|じゅんび|じゅんぴ|しゅんび|じゅうび|準備 (junbi) = persiapan. 「Apakah persiapan perjalanannya sudah selesai?」
+みんなの[[意見]]を聞いてから決めましょう。|いけん|いげん|いかん|いっけん|意見 (iken) = pendapat. 「Mari kita putuskan setelah mendengar pendapat semua orang.」
+今日は私にとって[[特別]]な日です。|とくべつ|とくへつ|どくべつ|とっぺつ|特別 (tokubetsu) = khusus, istimewa. 「Hari ini adalah hari yang istimewa bagi saya.」
+道を渡るときは、車に[[注意]]してください。|ちゅうい|ちゅい|しゅうい|ちゅうえ|注意 (chuui) = perhatian, hati-hati. 「Saat menyeberang jalan, berhati-hatilah terhadap mobil.」
+母はいつも私のことを[[心配]]しています。|しんぱい|しんばい|しんはい|しっぱい|心配 (shinpai) = khawatir. 「Ibu selalu mengkhawatirkan saya.」 しっぱい = 失敗 (kegagalan).
+[[世界]]で一番高い山はどこですか。|せかい|せいかい|せがい|よかい|世界 (sekai) = dunia. 「Gunung tertinggi di dunia ada di mana?」
+部屋が[[暗い]]ので、電気をつけました。|くらい|ぐらい|からい|くろい|暗い (kurai) = gelap. 「Karena kamarnya gelap, saya menyalakan lampu.」 くろい = 黒い (hitam).
+この荷物はとても[[重い]]ですね。|おもい|おおい|かるい|つよい|重い (omoi) = berat. 「Barang bawaan ini berat sekali, ya.」 かるい = 軽い (ringan), おおい = 多い (banyak).
+駅から[[近い]]ホテルを予約しました。|ちかい|とおい|ちいかい|ちがい|近い (chikai) = dekat. 「Saya memesan hotel yang dekat dari stasiun.」 ちがい = 違い (perbedaan).
+田中さんはとても[[親切]]な人です。|しんせつ|しんせち|おやせつ|しんぜつ|親切 (shinsetsu) = baik hati, ramah. 「Tanaka adalah orang yang sangat baik hati.」
+来週、自動車の[[工場]]へ行きます。|こうじょう|こうじょ|こおじょう|こうしょう|工場 (koujou) = pabrik. 「Minggu depan saya pergi ke pabrik mobil.」
+飛行機は[[空港]]に着きました。|くうこう|くこう|そらこう|くうごう|空港 (kuukou) = bandara. 「Pesawat sudah tiba di bandara.」
+日本には四つの[[季節]]があります。|きせつ|きせち|きぜつ|きっせつ|季節 (kisetsu) = musim. 「Di Jepang ada empat musim.」
+毎朝、[[野菜]]ジュースを飲んでいます。|やさい|のさい|やっさい|やざい|野菜 (yasai) = sayuran. 「Setiap pagi saya minum jus sayur.」
+ここに[[住所]]と名前を書いてください。|じゅうしょ|じゅうしょう|じゅしょ|すうしょ|住所 (juusho) = alamat. 「Tolong tulis alamat dan nama di sini.」
+図書館で本を[[借りました]]。|かりました|かしました|かえりました|おりました|借りる (kariru) = meminjam. 「Saya meminjam buku di perpustakaan.」 かしました = 貸しました (meminjamkan).
+友だちに辞書を[[貸して]]あげました。|かして|かりて|かえして|おして|貸す (kasu) = meminjamkan. 「Saya meminjamkan kamus kepada teman.」
+国の家族に荷物を[[送りたい]]んですが。|おくりたい|とりたい|うりたい|おりたい|送る (okuru) = mengirim. 「Saya ingin mengirim paket ke keluarga di negara asal.」
+電車が駅に[[止まりました]]。|とまりました|しまりました|きまりました|あつまりました|止まる (tomaru) = berhenti. 「Kereta berhenti di stasiun.」 しまりました = 閉まりました (tertutup).
+旅行に行く日を[[決めました]]。|きめました|しめました|さめました|とめました|決める (kimeru) = memutuskan, menentukan. 「Saya sudah menentukan hari untuk berwisata.」
+毎日、電車で学校に[[通って]]います。|かよって|かわって|いって|まよって|通う (kayou) = pergi secara rutin. 「Setiap hari saya pergi ke sekolah naik kereta.」
+雨が降ってきたので、駅まで[[走りました]]。|はしりました|あるきました|とまりました|はいりました|走る (hashiru) = berlari. 「Karena hujan mulai turun, saya berlari ke stasiun.」
+教室の窓を[[開けて]]ください。|あけて|しめて|かけて|つけて|開ける (akeru) = membuka. 「Tolong buka jendela kelas.」 しめて = 閉めて (menutup).
+この問題は[[簡単]]です。|かんたん|かんだん|けんたん|かんたい|簡単 (kantan) = mudah, sederhana. 「Soal ini mudah.」
+このスープは少し[[味]]がうすいです。|あじ|あし|いろ|かたち|味 (aji) = rasa. 「Rasa sup ini agak hambar.」 あし = 足 (kaki).
+駅前に大きい[[建物]]ができました。|たてもの|たちもの|けんぶつ|たてぶつ|建物 (tatemono) = bangunan. 「Di depan stasiun sudah berdiri bangunan besar.」
+父は[[去年]]、会社をやめました。|きょねん|きょうねん|さくねん|こねん|去年 (kyonen) = tahun lalu. 「Ayah berhenti dari perusahaannya tahun lalu.」 Ingat: きょねん tanpa vokal panjang.
+[[夕方]]から雨が降るそうです。|ゆうがた|ゆがた|ゆうかた|よるがた|夕方 (yuugata) = sore hari. 「Katanya mulai sore akan turun hujan.」
+私の[[兄]]は銀行で働いています。|あに|あね|おとうと|いもうと|兄 (ani) = kakak laki-laki (sendiri). 「Kakak laki-laki saya bekerja di bank.」 あね = 姉 (kakak perempuan).
+[[最近]]、よく眠れません。|さいきん|さいぎん|せいきん|さっきん|最近 (saikin) = akhir-akhir ini. 「Akhir-akhir ini saya susah tidur nyenyak.」
+彼女の[[声]]はとてもきれいです。|こえ|おと|うた|ごえ|声 (koe) = suara (makhluk hidup). 「Suaranya sangat indah.」 おと = 音 (bunyi benda).
+週末は家で[[映画]]を見ます。|えいが|えいか|えが|ええが|映画 (eiga) = film. 「Akhir pekan saya menonton film di rumah.」
+この[[地図]]を見れば、すぐ分かりますよ。|ちず|ちと|じず|ちいず|地図 (chizu) = peta. 「Kalau melihat peta ini, pasti langsung paham.」
+図書館は夜八時に[[閉まります]]。|しまります|とまります|きまります|こまります|閉まる (shimaru) = tertutup. 「Perpustakaan tutup pukul delapan malam.」
+母は[[台所]]で料理をしています。|だいどころ|たいどころ|だいところ|だいしょ|台所 (daidokoro) = dapur. 「Ibu sedang memasak di dapur.」
+新しい[[洋服]]を買いました。|ようふく|ようぶく|よふく|ようふう|洋服 (youfuku) = pakaian (gaya Barat). 「Saya membeli baju baru.」
+私の家は駅から[[遠い]]です。|とおい|とうい|ちかい|とい|遠い (tooi) = jauh. 「Rumah saya jauh dari stasiun.」 Ingat: ditulis とおい, bukan とうい.
+子どもたちが公園に[[集まって]]います。|あつまって|あやまって|とまって|はじまって|集まる (atsumaru) = berkumpul. 「Anak-anak sedang berkumpul di taman.」 あやまる = 謝る (minta maaf).
+来月、[[引っ越し]]をします。|ひっこし|ひきこし|ひっこうし|いんこし|引っ越し (hikkoshi) = pindah rumah. 「Bulan depan saya pindah rumah.」
+駅の前に[[銀行]]があります。|ぎんこう|ぎんごう|きんこう|ぎんこ|銀行 (ginkou) = bank. 「Ada bank di depan stasiun.」
+この[[写真]]はとてもきれいですね。|しゃしん|しゃじん|しゃっしん|さしん|写真 (shashin) = foto. 「Foto ini indah sekali, ya.」
+先生に[[質問]]してもいいですか。|しつもん|しちもん|しつもう|じつもん|質問 (shitsumon) = pertanyaan. 「Bolehkah saya bertanya kepada guru?」
+日曜日は[[家族]]と出かけます。|かぞく|かそく|がぞく|かぞうく|家族 (kazoku) = keluarga. 「Hari Minggu saya pergi bersama keluarga.」
+毎晩、[[日記]]を書いています。|にっき|にき|にっけ|ひっき|日記 (nikki) = buku harian. 「Setiap malam saya menulis buku harian.」 Perhatikan っ kecil.
+部屋の[[電気]]をつけてください。|でんき|てんき|でんぎ|でっき|電気 (denki) = lampu, listrik. 「Tolong nyalakan lampu kamar.」 てんき = 天気 (cuaca).
+[[来週]]、日本語のテストがあります。|らいしゅう|らいしゅ|らいしょう|きしゅう|来週 (raishuu) = minggu depan. 「Minggu depan ada tes bahasa Jepang.」
+この道は[[広い]]ですね。|ひろい|ひるい|ひろうい|びろい|広い (hiroi) = luas, lebar. 「Jalan ini lebar, ya.」
+母の[[料理]]はとてもおいしいです。|りょうり|りょり|りょうに|りうり|料理 (ryouri) = masakan. 「Masakan ibu sangat enak.」
+木村さんはいつも[[元気]]です。|げんき|けんき|げんぎ|がんき|元気 (genki) = sehat, bersemangat. 「Kimura selalu bersemangat.」
+レジでお金を[[払いました]]。|はらいました|ひらいました|はいりました|すくいました|払う (harau) = membayar. 「Saya membayar di kasir.」 ひらく = 開く (membuka).
+新しいパソコンを[[使って]]みました。|つかって|つくって|かよって|うかって|使う (tsukau) = memakai. 「Saya mencoba memakai komputer baru.」 つくって = 作って (membuat).
+この本は[[安かった]]です。|やすかった|たかかった|あんかった|やっすかった|安い (yasui) = murah. 「Buku ini murah.」
+私は[[自転車]]で学校へ行きます。|じてんしゃ|じでんしゃ|じてんしや|してんしゃ|自転車 (jitensha) = sepeda. 「Saya pergi ke sekolah naik sepeda.」
+午前中に[[病院]]へ行きました。|びょういん|びょうい|ぴょういん|びょいん|病院 (byouin) = rumah sakit. 「Pagi tadi saya pergi ke rumah sakit.」
+[[急いで]]ください。電車が出ますよ。|いそいで|きゅういで|およいで|さわいで|急ぐ (isogu) = bergegas. 「Cepatlah. Keretanya mau berangkat.」 およぐ = 泳ぐ (berenang).
+`;
+
+const HYOUKI = `
+毎朝、家の[[ちかく]]の公園を散歩します。|近く|進く|返く|追く|ちかく = 近く (dekat, sekitar). 「Setiap pagi saya jalan-jalan di taman dekat rumah.」
+この店のくだものは[[やすい]]です。|安い|案い|字い|宝い|やすい = 安い (murah). 「Buah di toko ini murah.」 案・字・宝 mirip bentuknya tetapi salah.
+日本語の[[しけん]]は来週です。|試験|試険|誠験|誠険|しけん = 試験 (ujian). 「Ujian bahasa Jepang minggu depan.」 験 (dengan 馬) berbeda dengan 険 (bahaya).
+夏休みに[[かぞく]]と旅行しました。|家族|家旅|字族|室族|かぞく = 家族 (keluarga). 「Liburan musim panas saya berwisata bersama keluarga.」
+父は[[びょういん]]で働いています。|病院|病完|痛院|痛完|びょういん = 病院 (rumah sakit). 「Ayah bekerja di rumah sakit.」
+部屋の[[でんき]]を消してください。|電気|電汽|雷気|雷汽|でんき = 電気 (listrik, lampu). 「Tolong matikan lampu kamar.」
+[[きょうしつ]]で待っていてください。|教室|教屋|数室|数屋|きょうしつ = 教室 (ruang kelas). 「Tolong tunggu di ruang kelas.」
+このかばんはとても[[かるい]]です。|軽い|経い|転い|低い|かるい = 軽い (ringan). 「Tas ini sangat ringan.」 低い dibaca ひくい (rendah).
+今日はとても[[さむい]]ですね。|寒い|冷い|塞い|暑い|さむい = 寒い (dingin, untuk cuaca). 「Hari ini dingin sekali, ya.」 暑い = あつい (panas).
+国の母に手紙を[[おくりました]]。|送りました|迭りました|返りました|追りました|おくる = 送る (mengirim). 「Saya mengirim surat kepada ibu di negara asal.」
+毎週、ピアノを[[ならって]]います。|習って|学って|羽って|翌って|ならう = 習う (belajar dari seseorang). 「Setiap minggu saya belajar piano.」
+図書館で本を[[かりました]]。|借りました|貸りました|惜りました|措りました|かりる = 借りる (meminjam). 「Saya meminjam buku di perpustakaan.」 貸す (かす) = meminjamkan.
+田中さんに[[しつもん]]があります。|質問|質門|貿問|貿門|しつもん = 質問 (pertanyaan). 「Saya punya pertanyaan untuk Tanaka.」 問 (ada 口) berbeda dengan 門 (gerbang).
+来月、友だちと[[りょこう]]に行きます。|旅行|族行|旅向|族向|りょこう = 旅行 (wisata, perjalanan). 「Bulan depan saya berwisata bersama teman.」
+[[ゆうめい]]な歌手に会いました。|有名|有明|右名|右明|ゆうめい = 有名 (terkenal). 「Saya bertemu penyanyi terkenal.」
+この問題の[[こたえ]]を教えてください。|答え|合え|問え|等え|こたえ = 答え (jawaban). 「Tolong beri tahu jawaban soal ini.」
+窓を[[あけて]]もいいですか。|開けて|閉けて|間けて|門けて|あける = 開ける (membuka). 「Bolehkah saya membuka jendela?」 閉 dipakai untuk しめる (menutup).
+母は[[りょうり]]が上手です。|料理|科理|料里|科里|りょうり = 料理 (masakan). 「Ibu pandai memasak.」
+明日は[[あめ]]が降るでしょう。|雨|両|雪|電|あめ = 雨 (hujan). 「Besok mungkin akan turun hujan.」 雪 = ゆき (salju).
+私のと[[おな]]じかばんですね。|同じ|回じ|向じ|周じ|おなじ = 同じ (sama). 「Tasnya sama dengan punya saya, ya.」
+ここは[[ひろい]]公園ですね。|広い|店い|床い|庭い|ひろい = 広い (luas). 「Taman ini luas, ya.」
+弟は[[うんどう]]が好きです。|運動|運働|連動|連働|うんどう = 運動 (olahraga). 「Adik laki-laki saya suka olahraga.」 働 dipakai untuk はたらく (bekerja).
+夜[[おそく]]まで勉強しました。|遅く|違く|近く|送く|おそく = 遅く (larut, lambat). 「Saya belajar sampai larut malam.」
+[[くすり]]を飲んで、早く寝てください。|薬|楽|菜|茶|くすり = 薬 (obat). 「Minum obat lalu cepat tidur, ya.」 楽 dibaca たの(しい)/らく.
+店の[[いりぐち]]はあちらです。|入口|人口|八口|入回|いりぐち = 入口 (pintu masuk). 「Pintu masuk toko ada di sebelah sana.」 人口 = じんこう (jumlah penduduk).
+[[あたらしい]]くつを買いました。|新しい|親しい|近しい|薪しい|あたらしい = 新しい (baru). 「Saya membeli sepatu baru.」 親しい dibaca したしい (akrab).
+今日は[[ようじ]]があるので、早く帰ります。|用事|用字|要事|要字|ようじ = 用事 (urusan). 「Hari ini ada urusan, jadi saya pulang cepat.」
+会議の[[じかん]]を教えてください。|時間|時聞|待間|待聞|じかん = 時間 (waktu). 「Tolong beri tahu jam rapatnya.」 聞 = きく (mendengar), 待 = まつ (menunggu).
+[[せかい]]中から人が集まりました。|世界|世介|丗界|生界|せかい = 世界 (dunia). 「Orang-orang berkumpul dari seluruh dunia.」
+[[あに]]は大学生です。|兄|足|元|光|あに = 兄 (kakak laki-laki). 「Kakak laki-laki saya mahasiswa.」 足・元・光 bentuknya mirip.
+[[しゃしん]]をとってもいいですか。|写真|写直|字真|与真|しゃしん = 写真 (foto). 「Bolehkah saya memotret?」
+駅の[[まえ]]で会いましょう。|前|首|南|育|まえ = 前 (depan). 「Mari bertemu di depan stasiun.」 首・南・育 bentuknya mirip.
+私は[[あかい]]シャツが好きです。|赤い|青い|黒い|白い|あかい = 赤い (merah). 「Saya suka kemeja merah.」 青い=あおい, 黒い=くろい, 白い=しろい.
+この[[みせ]]は安いです。|店|庄|床|度|みせ = 店 (toko). 「Toko ini murah.」
+毎朝、コーヒーを[[のみます]]。|飲みます|飯みます|餌みます|館みます|のむ = 飲む (minum). 「Setiap pagi saya minum kopi.」 飯 = めし/はん (nasi).
+先月、姉に子どもが[[うまれ]]ました。|生まれ|主まれ|星まれ|性まれ|うまれる = 生まれる (lahir). 「Bulan lalu kakak perempuan saya melahirkan anak.」
+毎日、[[えいご]]を勉強しています。|英語|映語|英話|映話|えいご = 英語 (bahasa Inggris). 「Setiap hari saya belajar bahasa Inggris.」 映 dipakai di 映画 (film).
+父は[[かいしゃいん]]です。|会社員|会杜員|合社員|会社貝|かいしゃいん = 会社員 (karyawan perusahaan). 「Ayah saya karyawan.」
+明日は学校が[[やすみ]]です。|休み|体み|木み|休見|やすみ = 休み (libur). 「Besok sekolah libur.」 体 = からだ (badan).
+駅まで[[あるいて]]行きます。|歩いて|走いて|渉いて|徒いて|あるく = 歩く (berjalan kaki). 「Saya pergi ke stasiun berjalan kaki.」 走る = はしる (berlari).
+`;
+
+const BUNMYAKU = `
+雨にぬれて、かぜを（　　）しまいました。|ひいて|とって|もって|うけて|かぜをひく = masuk angin/flu. 「Karena kehujanan, saya jadi masuk angin.」
+しゅくだいを家に（　　）きてしまいました。|わすれて|おとして|なくして|すてて|〜をわすれてくる = ketinggalan. 「PR saya ketinggalan di rumah.」
+先生、この言葉の（　　）を教えてください。|いみ|ようい|しゅみ|きぶん|いみ (意味) = arti. 「Bu guru, tolong beri tahu arti kata ini.」
+部屋が暑いので、（　　）をつけました。|れいぼう|だんぼう|でんとう|ストーブ|れいぼう (冷房) = pendingin ruangan. 「Karena kamar panas, saya menyalakan AC.」 だんぼう dan ストーブ adalah pemanas.
+電車が（　　）いて、座れませんでした。|こんで|すいて|あいて|しまって|こむ (混む) = penuh sesak. 「Keretanya penuh, jadi saya tidak dapat tempat duduk.」
+さとうを入れすぎて、コーヒーがとても（　　）なりました。|あまく|からく|にがく|すっぱく|あまい = manis. 「Karena kebanyakan gula, kopinya jadi sangat manis.」
+図書館では（　　）してください。|しずかに|にぎやかに|げんきに|じょうぶに|しずかに = dengan tenang. 「Harap tenang di perpustakaan.」
+毎日運動しているので、体が（　　）なりました。|じょうぶに|ていねいに|しんせつに|ふべんに|じょうぶ (丈夫) = kuat, sehat. 「Karena berolahraga setiap hari, badan saya menjadi kuat.」
+道が分からなかったので、交番でおまわりさんに道を（　　）。|たずねました|こたえました|しらせました|つたえました|たずねる = menanyakan. 「Karena tidak tahu jalan, saya bertanya kepada polisi di pos polisi.」
+夏休みの（　　）を立てましょう。|けいかく|けいけん|けいざい|けんぶつ|けいかくを立てる = membuat rencana. 「Mari kita membuat rencana liburan musim panas.」
+友だちの誕生日に（　　）をあげました。|プレゼント|レポート|テキスト|アナウンス|プレゼント = hadiah. 「Saya memberi hadiah pada ulang tahun teman.」
+弟がおもちゃを（　　）、泣いています。|こわして|なおして|ひろって|かざって|こわす = merusak. 「Adik merusak mainannya, lalu menangis.」
+けさは（　　）して、学校に遅れました。|ねぼう|るす|けんか|えんりょ|ねぼう (寝坊) = bangun kesiangan. 「Tadi pagi saya kesiangan, jadi terlambat ke sekolah.」
+お湯が（　　）ら、お茶を入れてください。|わいた|にえた|やけた|ひえた|わく (沸く) = mendidih. 「Kalau airnya sudah mendidih, tolong seduh teh.」
+新しい仕事にはもう（　　）ましたか。|なれ|なり|なおり|なき|なれる (慣れる) = terbiasa. 「Apakah kamu sudah terbiasa dengan pekerjaan baru?」
+ご飯の前に、手を（　　）ください。|あらって|みがいて|そうじして|せんたくして|あらう = mencuci. 「Sebelum makan, cucilah tangan.」 みがく dipakai untuk gigi atau sepatu.
+使わない物は（　　）ください。|すてて|ひろって|おちて|ならべて|すてる = membuang. 「Tolong buang barang yang tidak dipakai.」
+かぜをひいたので、（　　）で薬をもらいました。|びょういん|としょかん|ゆうびんきょく|ぎんこう|びょういん = rumah sakit, klinik. 「Karena flu, saya mendapat obat di rumah sakit.」
+彼はよく（　　）をつくので、みんなに信じてもらえません。|うそ|おれい|あいさつ|へんじ|うそをつく = berbohong. 「Dia sering berbohong, jadi tidak dipercaya semua orang.」
+地震で家が（　　）ました。|ゆれ|ふえ|ぬれ|なれ|ゆれる = bergoyang. 「Rumah bergoyang karena gempa.」
+事故で、電車が30分（　　）。|おくれました|まにあいました|いそぎました|すすみました|おくれる = terlambat. 「Karena ada kecelakaan, kereta terlambat 30 menit.」
+窓ガラスが（　　）いて、あぶないです。|われて|やぶれて|おれて|きれて|われる = pecah (kaca, piring). やぶれる untuk kertas/kain, おれる untuk ranting/tulang. 「Kaca jendelanya pecah, berbahaya.」
+このくつは（　　）が高すぎて、買えません。|ねだん|ぐあい|きぶん|つごう|ねだん (値段) = harga. 「Harga sepatu ini terlalu mahal, jadi tidak bisa saya beli.」
+明日は（　　）が悪いので、あさってにしてください。|つごう|ぐあい|きもち|ようい|つごうが悪い = jadwalnya tidak cocok/ada keperluan. 「Besok saya tidak bisa, tolong lusa saja.」 ぐあいが悪い = kondisi badan kurang baik.
+大切な物ですから、（　　）しまっておいてください。|ちゃんと|きっと|ぜひ|たぶん|ちゃんと = dengan benar, baik-baik. 「Ini barang penting, jadi tolong simpan baik-baik.」
+電車に乗る前に、（　　）を買います。|きっぷ|きって|はがき|ふうとう|きっぷ (切符) = tiket. 「Sebelum naik kereta, saya membeli tiket.」 きって = perangko.
+天気（　　）によると、明日は雨が降るそうです。|よほう|ほうそう|ばんぐみ|しんぶん|天気予報 (てんきよほう) = prakiraan cuaca. 「Menurut prakiraan cuaca, besok akan hujan.」
+このボタンを（　　）と、ドアが開きます。|おす|ふむ|ひらく|しめる|おす (押す) = menekan. 「Kalau tombol ini ditekan, pintunya terbuka.」
+雨が（　　）降ってきたので、急いで帰りました。|きゅうに|ずっと|なかなか|だいぶ|きゅうに = tiba-tiba. 「Karena tiba-tiba hujan, saya buru-buru pulang.」
+日本語が（　　）話せるようになりました。|だいぶ|ちっとも|けっして|ぜんぜん|だいぶ = cukup banyak, jauh lebih. 「Saya sudah jauh lebih bisa berbahasa Jepang.」 ちっとも/けっして/ぜんぜん dipakai dengan bentuk negatif.
+何回も練習して、（　　）できるようになりました。|やっと|まだ|もうすぐ|そろそろ|やっと = akhirnya (setelah berusaha). 「Setelah berlatih berkali-kali, akhirnya saya bisa.」
+もう9時ですね。（　　）帰りましょう。|そろそろ|やっと|とうとう|ずいぶん|そろそろ = sudah waktunya. 「Sudah jam 9, ya. Sudah saatnya kita pulang.」
+この会場は（　　）ので、たくさんの人が入れます。|ひろい|せまい|ほそい|ふかい|ひろい = luas. 「Tempat acara ini luas, jadi banyak orang bisa masuk.」
+毎朝、花に水を（　　）。|やります|のみます|ふきます|ぬります|水をやる = menyiram tanaman. 「Setiap pagi saya menyiram bunga.」
+彼は（　　）な人で、約束の時間に遅れたことがありません。|まじめ|ざんねん|ふくざつ|ふべん|まじめ = serius, rajin, disiplin. 「Dia orang yang disiplin, tidak pernah terlambat dari waktu janjian.」
+引っ越しの（　　）を友だちに手伝ってもらいました。|じゅんび|けいけん|しゅみ|きょうみ|じゅんび = persiapan. 「Teman membantu persiapan pindahan saya.」
+危ないですから、機械に（　　）ないでください。|さわら|さがさ|さわが|さげ|さわる (触る) = menyentuh. 「Berbahaya, jadi jangan menyentuh mesin.」 さわぐ = membuat ribut.
+お客さんを駅まで（　　）に行きます。|むかえ|おくれ|まにあい|あつまり|むかえに行く = pergi menjemput. 「Saya pergi menjemput tamu ke stasiun.」
+部長は今、（　　）中です。4時には戻ります。|かいぎ|しゅっぱつ|せいかつ|けいけん|かいぎ中 = sedang rapat. 「Kepala bagian sedang rapat. Beliau kembali pukul 4.」
+すみません、この席は（　　）いますか。|あいて|ひらいて|こんで|のこって|あいている (空いている) = kosong, tidak ditempati. 「Permisi, apakah kursi ini kosong?」
+寒いので、コートを（　　）出かけました。|着て|はいて|かぶって|かけて|コートを着る = memakai mantel. はく untuk sepatu/celana, かぶる untuk topi. 「Karena dingin, saya pergi memakai mantel.」
+めがねを（　　）と、字がよく見えます。|かける|きる|はく|しめる|めがねをかける = memakai kacamata. 「Kalau memakai kacamata, huruf terlihat jelas.」
+日本では、家に入る前にくつを（　　）。|ぬぎます|とります|はずします|おろします|くつをぬぐ = melepas sepatu. はずす untuk kacamata/jam. 「Di Jepang, sepatu dilepas sebelum masuk rumah.」
+レストランで料理を（　　）しました。|ちゅうもん|そうだん|しつもん|けんぶつ|ちゅうもん (注文) = memesan. 「Saya memesan makanan di restoran.」
+このおかしは国の家族への（　　）です。|おみやげ|おみまい|おいわい|おれい|おみやげ = oleh-oleh. 「Kue ini oleh-oleh untuk keluarga di negara asal.」
+風が（　　）て、かさがこわれてしまいました。|つよく|よわく|ほそく|うすく|つよい = kuat, kencang. 「Anginnya kencang, payung saya sampai rusak.」
+この手紙を日本語に（　　）してください。|ほんやく|へんじ|れんらく|そうだん|ほんやく (翻訳) = terjemahan. 「Tolong terjemahkan surat ini ke bahasa Jepang.」
+友だちと（　　）をしてしまったので、あやまりました。|けんか|あいさつ|そうだん|やくそく|けんか = bertengkar. 「Saya bertengkar dengan teman, lalu minta maaf.」
+夜おそいので、（　　）声で話してください。|小さい|細い|短い|少ない|小さい声 = suara pelan. 「Sudah larut malam, jadi bicaralah dengan suara pelan.」
+雨の日は道が（　　）やすいので、気をつけてください。|すべり|おち|まがり|とまり|すべる = licin, tergelincir. 「Saat hujan jalan mudah licin, jadi hati-hati.」
+12時になったので、（　　）にしましょう。|ひるやすみ|ひるま|ゆうがた|よなか|ひるやすみ (昼休み) = istirahat siang. 「Sudah jam 12, mari istirahat siang.」
+`;
+
+const IIKAE = `
+田中さんは[[りょうしん]]と住んでいます。|田中さんは父と母と住んでいます。|田中さんは兄と姉と住んでいます。|田中さんは祖父と祖母と住んでいます。|田中さんは夫とむすこと住んでいます。|りょうしん (両親) = kedua orang tua, yaitu ayah dan ibu.
+わたしは毎日[[日記をつけています]]。|わたしは毎日、その日にあったことを書いています。|わたしは毎日、友だちに手紙を送っています。|わたしは毎日、新しい本を読んでいます。|わたしは毎日、写真をとっています。|日記をつける = menulis buku harian, yaitu mencatat kejadian hari itu.
+弟は[[おどろいた]]顔をしていました。|弟はびっくりした顔をしていました。|弟はおこった顔をしていました。|弟はかなしそうな顔をしていました。|弟はうれしそうな顔をしていました。|おどろく = びっくりする = terkejut.
+この問題は[[やさしい]]です。|この問題はかんたんです。|この問題はむずかしいです。|この問題はたいへんです。|この問題はふくざつです。|やさしい (易しい) di sini berarti mudah = かんたん.
+山田さんは[[うそをつきました]]。|山田さんはほんとうではないことを言いました。|山田さんは大きな声で話しました。|山田さんは何も言いませんでした。|山田さんは「ありがとう」と言いました。|うそをつく = mengatakan hal yang tidak benar.
+兄は[[よく]]映画を見に行きます。|兄は何回も映画を見に行きます。|兄はたまに映画を見に行きます。|兄は一度も映画を見に行きません。|兄は一人で映画を見に行きます。|よく di sini berarti sering = 何回も. たまに = sesekali.
+[[あのレストランはいつもすいています]]。|あのレストランはいつも客が少ないです。|あのレストランはいつも客が多いです。|あのレストランはいつも料理が安いです。|あのレストランはいつも料理がおいしいです。|すいている (空いている) = sepi, tidak ramai = 客が少ない.
+母は台所で食事の[[ようい]]をしています。|母は台所で食事のじゅんびをしています。|母は台所で食事のあとかたづけをしています。|母は台所で食事のおかねをはらっています。|母は台所で食事のしゃしんをとっています。|ようい (用意) = じゅんび (準備) = persiapan.
+鈴木さんは今朝[[ねぼうしました]]。|鈴木さんは今朝、起きるのがおそくなりました。|鈴木さんは今朝、いつもより早く起きました。|鈴木さんは今朝、ずっと寝ていませんでした。|鈴木さんは今朝、早く家を出ました。|ねぼうする = bangun kesiangan = 起きるのが遅くなる.
+[[わたしは山田さんに英語を教えてもらいました]]。|山田さんはわたしに英語を教えてくれました。|わたしは山田さんに英語を教えました。|山田さんはわたしに英語を習いました。|わたしは山田さんと英語を勉強しませんでした。|〜てもらう (sudut pandang penerima) = 〜てくれる (sudut pandang pemberi). Yamada yang mengajar, saya yang diajari.
+田中さんは[[さっき]]帰りました。|田中さんは少し前に帰りました。|田中さんは少しあとで帰ります。|田中さんはずっと前に帰りました。|田中さんは今から帰ります。|さっき = barusan, beberapa saat yang lalu.
+[[おととい]]、デパートへ行きました。|2日前に、デパートへ行きました。|3日前に、デパートへ行きました。|先週、デパートへ行きました。|きのう、デパートへ行きました。|おととい = kemarin lusa = 2 hari yang lalu.
+この町は[[にぎやか]]です。|この町は人や店が多くて、楽しい感じです。|この町は静かで、人が少ないです。|この町は古い建物が多いです。|この町は山や川がきれいです。|にぎやか = ramai dan meriah.
+[[明日までにこの仕事をしなければなりません]]。|明日までにこの仕事をしないといけません。|明日までにこの仕事をしなくてもいいです。|明日までにこの仕事をしてはいけません。|明日までにこの仕事をするかもしれません。|〜なければなりません = 〜ないといけません = harus.
+先生に[[しかられました]]。|先生はわたしにおこりました。|先生はわたしをほめました。|先生はわたしに道を教えました。|先生はわたしを呼びました。|しかられる = dimarahi/ditegur. ほめる justru berarti memuji.
+[[あさっては都合が悪いです]]。|あさっては用事があります。|あさってはひまです。|あさっては天気が悪いです。|あさっては体の具合が悪いです。|都合が悪い = tidak bisa karena ada keperluan/jadwal lain.
+父は[[たばこをやめました]]。|父はもうたばこをすいません。|父はたばこをたくさんすいます。|父はたばこを買いに行きました。|父はたばこをすい始めました。|やめる = berhenti (dari kebiasaan).
+[[ここで写真をとってはいけません]]。|ここで写真をとるのはだめです。|ここで写真をとってもいいです。|ここで写真をとらなければなりません。|ここで写真をとったほうがいいです。|〜てはいけません = dilarang = だめ.
+[[この店は夜9時まで開いています]]。|この店は夜9時にしまります。|この店は夜9時にあきます。|この店は夜9時から開いています。|この店は夜9時まで休みです。|Buka sampai pukul 9 malam = tutup pukul 9 malam.
+弟は[[かみをみじかくしました]]。|弟はかみを切りました。|弟はかみを洗いました。|弟はかみをのばしました。|弟はかみの色を変えました。|かみをみじかくする = memendekkan rambut = memotong rambut.
+彼は[[たいてい]]7時に起きます。|彼はほとんどいつも7時に起きます。|彼はときどき7時に起きます。|彼はたまに7時に起きます。|彼は一度も7時に起きたことがありません。|たいてい = biasanya, hampir selalu. ときどき/たまに frekuensinya lebih jarang.
+田中さんは[[日本の歴史にきょうみがあります]]。|田中さんは日本の歴史をもっと知りたいと思っています。|田中さんは日本の歴史をよく知っています。|田中さんは日本の歴史がきらいです。|田中さんは日本の歴史を教えています。|きょうみがある = tertarik, ingin tahu lebih banyak.
+[[あの人はわたしの祖母です]]。|あの人はわたしの母の母です。|あの人はわたしの母の姉です。|あの人はわたしの父の妹です。|あの人はわたしの母のむすめです。|祖母 (そぼ) = nenek = ibu dari ayah atau ibu.
+先月、[[引っ越しました]]。|先月、住む所が変わりました。|先月、仕事が変わりました。|先月、学校をやめました。|先月、旅行に行きました。|引っ越す = pindah rumah = tempat tinggal berubah.
+[[もうすぐ]]夏休みです。|あと少しで夏休みです。|ずっと前に夏休みでした。|さっき夏休みが終わりました。|今年は夏休みがありません。|もうすぐ = sebentar lagi = あと少しで.
+山田さんは[[しんせつ]]な人です。|山田さんはやさしくて、よく人を手伝います。|山田さんはいつもおこっています。|山田さんはよくうそをつきます。|山田さんはあまり話しません。|しんせつ (親切) = baik hati, suka menolong.
+[[この部屋はきたないです]]。|この部屋はきれいではありません。|この部屋はしずかではありません。|この部屋はひろくありません。|この部屋はあかるくありません。|きたない = kotor = tidak bersih.
+兄は[[ほとんど]]毎日ジョギングをしています。|兄はだいたい毎日ジョギングをしています。|兄はたまにジョギングをしています。|兄はジョギングをしたことがありません。|兄は週に1回ジョギングをしています。|ほとんど毎日 = hampir setiap hari = だいたい毎日.
+[[きのうはひまでした]]。|きのうはすることがありませんでした。|きのうはとてもいそがしかったです。|きのうは体の具合が悪かったです。|きのうは早く寝ました。|ひま = senggang, tidak ada kegiatan.
+父は[[りょこうが好きではありません]]。|父はりょこうがきらいです。|父はりょこうが大好きです。|父はよくりょこうに行きます。|父はりょこうに行ったことがありません。|好きではない = tidak suka = きらい.
+[[ここはちゅうしゃじょうです]]。|ここは車をとめる所です。|ここは車を売る所です。|ここは車を直す所です。|ここは車を洗う所です。|ちゅうしゃじょう (駐車場) = tempat parkir.
+彼女は[[うれしそうに]]話していました。|彼女はとても楽しそうに話していました。|彼女はかなしそうに話していました。|彼女はこまったように話していました。|彼女はおこったように話していました。|うれしそう = kelihatan senang ≈ 楽しそう.
+[[この仕事は明日でもかまいません]]。|この仕事は明日してもいいです。|この仕事は明日までにしなければなりません。|この仕事は明日してはいけません。|この仕事は今日しかできません。|〜でもかまいません = 〜てもいいです = boleh.
+[[あのレストランはいつもこんでいます]]。|あのレストランはいつも人がたくさんいます。|あのレストランはいつも人がいません。|あのレストランはいつもしずかです。|あのレストランはいつも休みです。|こんでいる (混んでいる) = ramai, penuh orang.
+私は[[しょうらい]]、先生になりたいです。|私はこれから先、先生になりたいです。|私は子どものとき、先生になりたかったです。|私は今、先生をしています。|私はきのう、先生になりました。|しょうらい (将来) = masa depan = これから先.
+`;
+
+/* Format 用法: kata | kalimat benar | kalimat salah x3 | pembahasan */
+const YOUHOU = `
+けしき|この山の上から見るけしきは、とてもきれいです。|今日はけしきがいいので、せんたくをしましょう。|彼はけしきがよくて、みんなに好かれています。|部屋のけしきを変えるために、新しいカーテンを買いました。|けしき (景色) = pemandangan alam/kota. Untuk cuaca pakai 天気, untuk sifat orang pakai 性格.
+かたづける|遊んだあとは、おもちゃをかたづけなさい。|毎朝、顔をかたづけてから学校へ行きます。|電話で友だちの話をかたづけました。|天気がいいので、散歩をかたづけました。|かたづける (片付ける) = merapikan, membereskan barang.
+ねっしん|彼はねっしんに日本語を勉強しています。|今日はねっしんなので、エアコンをつけました。|このスープはねっしんだから、気をつけてください。|彼女はねっしんな色の服を着ています。|ねっしん (熱心) = tekun, bersemangat. Bukan berarti "panas".
+こしょう|エレベーターがこしょうしているので、階段を使ってください。|かぜをひいて、のどがこしょうしました。|雨でシャツがこしょうしてしまいました。|約束の時間がこしょうしたので、急ぎました。|こしょう (故障) = rusak, khusus untuk mesin atau alat.
+さかん|この国では、野球がさかんです。|今日はさかんに寒いですね。|私の部屋はせまくて、とてもさかんです。|彼はさかんな顔で怒っています。|さかん (盛ん) = populer, giat dilakukan banyak orang.
+るす|友だちの家に行きましたが、るすでした。|私はるすの時間に本を読みます。|すみません、この席はるすですか。|この店のケーキはるすでおいしいです。|るす (留守) = sedang tidak ada di rumah. Untuk kursi kosong pakai 空いている.
+ていねい|先生はいつもていねいに説明してくれます。|今日はていねいに寒いです。|このりんごはていねいで、おいしいです。|駅までていねいに歩いて5分です。|ていねい (丁寧) = sopan; teliti dan cermat.
+わかす|お茶を飲みたいので、お湯をわかしましょう。|暑いので、窓をあけて部屋をわかしました。|牛乳をれいぞうこでわかしておきました。|雨で服がわかしてしまいました。|わかす (沸かす) = mendidihkan air. Mendinginkan = 冷やす.
+すっかり|宿題のことをすっかり忘れていました。|すっかり来週、旅行に行きます。|駅はすっかりここから遠くないです。|彼はすっかりに走りました。|すっかり = sepenuhnya, benar-benar (sering dengan 忘れる, 変わる, 治る).
+とどける|道でさいふを拾ったので、交番にとどけました。|毎朝、7時に家をとどけます。|友だちの意見をよくとどけてください。|新しい言葉をたくさんとどけました。|とどける (届ける) = mengantarkan, menyerahkan (ke kantor polisi, ke rumah seseorang).
+せわ|となりの人が旅行している間、その人のねこのせわをしました。|先週、友だちとせわをして、楽しかったです。|このりょうりはせわがいいです。|駅の店でせわを買いました。|せわ (世話) = merawat, mengurus.
+ひえる|ビールがよくひえていて、おいしいです。|暑いので、シャワーで体をひえました。|この部屋はひえた人が多いです。|夏は毎日ひえるほど暑いです。|ひえる (冷える) = menjadi dingin (intransitif). Mendinginkan sesuatu = ひやす.
+たおれる|強い風で木がたおれました。|試験にたおれて、もう一度受けます。|階段からたおれて、足をけがしました。|雨が朝からたおれています。|たおれる (倒れる) = roboh, tumbang. Gagal ujian = 落ちる; jatuh dari tangga = 落ちる.
+つごう|来週の月曜日はつごうが悪いので、火曜日にしてください。|この料理はつごうがいいですね。|彼女はつごうが上手です。|昨日はつごうをひいて、休みました。|つごう (都合) = kondisi jadwal, kesempatan.
+にがい|この薬はにがくて、飲みにくいです。|数学のテストがにがくて、ぜんぜんできませんでした。|彼はにがい人で、いつも笑っています。|今日は風がにがいですね。|にがい (苦い) = pahit (rasa). Untuk soal yang sulit pakai むずかしい.
+ちゅうし|雨が強いので、今日のサッカーの試合はちゅうしになりました。|このバスは駅でちゅうしします。|たばこをちゅうしして、体が元気になりました。|赤いボタンをおすと、機械がちゅうしします。|ちゅうし (中止) = dibatalkan (acara). Bus/mesin berhenti = 止まる; berhenti merokok = やめる.
+ひっこす|来月、駅の近くのアパートにひっこします。|毎朝、7時に会社にひっこします。|となりの部屋のいすをこちらにひっこしてください。|電車をひっこして、バスに乗りました。|ひっこす (引っ越す) = pindah rumah. Memindahkan barang = 運ぶ; pindah kendaraan = 乗り換える.
+たいてい|日曜日は、たいてい家で本を読んでいます。|あしたはたいてい雨が降るでしょう。|このケーキはたいていおいしかったです。|たいていに部屋をそうじしました。|たいてい = biasanya (kebiasaan). Untuk dugaan pakai たぶん.
+なかなか|バスがなかなか来ないので、タクシーで行きました。|このテストはなかなか終わりました。|なかなか来週、旅行します。|毎日なかなか日本語を勉強します。|なかなか + negatif = tidak kunjung... (bisa juga "cukup" untuk pujian: なかなかおいしい).
+しょうたい|友だちを誕生日のパーティーにしょうたいしました。|先生にしょうたいして、宿題を出しました。|毎朝、犬としょうたいします。|このケーキはしょうたいがおいしいです。|しょうたい (招待) = mengundang.
+ねだん|このかばんはねだんが高いので、買いませんでした。|このかばんはねだんが大きいです。|彼女はねだんがやさしい人です。|今日はねだんが悪いので、家にいます。|ねだん (値段) = harga; dipakai dengan 高い/安い.
+ぐあい|かぜをひいて、体のぐあいが悪いです。|あしたはぐあいが悪いので、会えません。|この料理はぐあいがからいです。|この部屋はぐあいがせまいです。|ぐあい (具合) = kondisi (badan/mesin). Untuk jadwal yang tidak cocok pakai 都合 (つごう).
+けんぶつ|京都で古いお寺をけんぶつしました。|毎日、テレビでニュースをけんぶつします。|病院で友だちをけんぶつしました。|先生の話をよくけんぶつしてください。|けんぶつ (見物) = melihat-lihat tempat wisata. Menjenguk orang sakit = お見舞い.
+すく|おなかがすいたので、何か食べましょう。|のどがすいたので、水を飲みました。|このシャツはすいているので、着にくいです。|雨がすいて、晴れました。|おなかがすく = lapar. Haus = のどがかわく.
+あやまる|約束に遅れたので、友だちにあやまりました。|先生にほめられて、あやまりました。|誕生日のプレゼントをもらって、あやまりました。|道が分からないので、人にあやまりました。|あやまる (謝る) = minta maaf.
+まにあう|急いだので、電車にまにあいました。|この服は私にとてもまにあいます。|友だちと駅でまにあいました。|新しい仕事にもうまにあいました。|まにあう (間に合う) = keburu, tepat waktu. Pakaian cocok = 似合う; terbiasa = 慣れる.
+`;
+
+const BUNPOU = `
+空が暗いですね。雨が降り（　　）です。|そう|よう|らしい|みたい|Vます-stem + そうだ = kelihatannya akan... 「Langit gelap, ya. Kelihatannya akan hujan.」
+日本へ行ったら、富士山に（　　）と思っています。|登ろう|登る|登って|登った|Bentuk kehendak (〜よう/〜おう) + と思っています = berniat. 「Kalau ke Jepang, saya berniat mendaki Gunung Fuji.」
+窓が開けて（　　）から、部屋がすずしいです。|あります|います|おきます|しまいます|Vて (transitif) + ある dengan partikel が = keadaan hasil tindakan yang disengaja. 「Jendelanya sudah dibuka, jadi kamarnya sejuk.」
+子どものとき、母にきらいな野菜を（　　）。|食べさせられました|食べさせました|食べさせてくれました|食べてあげました|Kausatif-pasif (させられる) = dipaksa melakukan. 「Waktu kecil, saya dipaksa ibu makan sayur yang saya benci.」
+この本は難しすぎて、私には（　　）。|読めません|読みません|読ませません|読まれません|Bentuk potensial 読める = bisa membaca. 「Buku ini terlalu sulit, saya tidak bisa membacanya.」
+明日雨が（　　）、試合は中止です。|降ったら|降って|降るのに|降りながら|〜たら = kalau, jika. 「Kalau besok hujan, pertandingan dibatalkan.」
+ゆうべは電気を消さ（　　）寝てしまいました。|ないで|なくて|なければ|ないと|〜ないで = tanpa melakukan... 「Semalam saya tertidur tanpa mematikan lampu.」
+暑いですね。窓を（　　）もいいですか。|開けて|開けた|開ける|開けない|Vて + もいいですか = bolehkah...? 「Panas, ya. Bolehkah saya membuka jendela?」
+天気予報によると、明日は雪が（　　）そうです。|降る|降り|降って|降ろう|Bentuk kamus + そうです = katanya (kabar dari orang lain). 「Menurut prakiraan cuaca, katanya besok akan turun salju.」 降りそう = kelihatannya akan (hasil pengamatan sendiri).
+弟に私のケーキを（　　）、悲しかったです。|食べられて|食べさせて|食べて|食べさせられて|Pasif penderitaan: 弟に食べられる = kuenya dimakan adik (saya dirugikan). 「Kue saya dimakan adik, jadi saya sedih.」
+毎日練習して、日本語が話せる（　　）なりました。|ように|ために|そうに|みたいに|V potensial + ようになる = menjadi bisa. 「Karena berlatih setiap hari, saya jadi bisa berbicara bahasa Jepang.」
+車を買う（　　）、お金をためています。|ために|ように|のに|ので|Vkamus + ために = untuk, demi (tujuan yang disengaja). 「Saya menabung untuk membeli mobil.」
+このかばんは軽くて、（　　）です。|持ちやすい|持ちにくい|持ちすぎ|持ちたがる|Vます-stem + やすい = mudah di-. 「Tas ini ringan dan mudah dibawa.」
+宿題を（　　）から、遊びに行きます。|して|した|しない|する|Vて + から = setelah... 「Setelah mengerjakan PR, saya pergi bermain.」
+社長は今、会議室に（　　）。|いらっしゃいます|まいります|おります|うかがいます|いらっしゃる = sonkeigo (bahasa hormat) untuk いる. まいる/おる/うかがう adalah kenjougo (merendah) untuk diri sendiri. 「Direktur sekarang ada di ruang rapat.」
+先生、その荷物は私が（　　）。|お持ちします|お持ちになります|持ってくださいます|お持ちください|お + Vます-stem + する = kenjougo (merendahkan diri). 「Pak guru, barang itu biar saya yang bawakan.」
+雨が降っている（　　）、弟はかさを持たないで出かけました。|のに|ので|から|ために|〜のに = padahal. 「Padahal sedang hujan, adik pergi tanpa membawa payung.」
+もっと早く家を（　　）ば、間に合ったのに。|出れ|出る|出|出た|Bentuk ば: 出る → 出れば. 「Seandainya saya berangkat lebih awal, pasti keburu.」
+父は私に「早く寝（　　）」と言いました。|なさい|ください|たがる|そう|Vます-stem + なさい = perintah (misalnya orang tua ke anak). 「Ayah berkata kepada saya, "Cepat tidur!"」
+この料理は（　　）すぎて、食べられません。|から|からい|からく|からかった|Adjektiva-i: buang い + すぎる = terlalu. 「Masakan ini terlalu pedas, tidak bisa saya makan.」
+弟はテレビを見（　　）、ご飯を食べています。|ながら|たり|ので|のに|Vます-stem + ながら = sambil. 「Adik makan sambil menonton TV.」
+山田さんは歌も上手だ（　　）、ピアノもひけます。|し|ので|のに|から|〜し、〜も = menyebutkan beberapa hal/alasan. 「Yamada pandai menyanyi, dan juga bisa bermain piano.」
+休みの日は、本を読んだり、音楽を（　　）します。|聞いたり|聞いて|聞く|聞き|〜たり〜たりする = melakukan hal seperti ... dan ... 「Saat libur, saya membaca buku, mendengarkan musik, dan sebagainya.」
+田中さんに会ったら、よろしく（　　）ください。|伝えて|伝えた|伝える|伝え|Vて + ください = tolong... 「Kalau bertemu Tanaka, tolong sampaikan salam saya.」
+このケーキは母が作って（　　）ました。|くれ|あげ|さしあげ|やり|〜てくれる = seseorang melakukan sesuatu untuk saya. 「Kue ini dibuatkan ibu untuk saya.」
+分からない言葉があったので、友だちに教えて（　　）ました。|もらい|あげ|くれ|やり|〜てもらう (dengan partikel に) = menerima bantuan seseorang. 「Karena ada kata yang tidak saya pahami, saya minta diajari teman.」
+わあ、このケーキ、おいし（　　）ですね。|そう|よう|らしい|みたい|Adjektiva-i tanpa い + そう = kelihatannya... 「Wah, kue ini kelihatan enak, ya.」
+人の部屋に入る（　　）、ノックをしてください。|とき|ながら|まで|のに|Vkamus + とき = saat, ketika (sebelum tindakan terjadi). 「Saat hendak masuk ke kamar orang lain, tolong ketuk pintu.」
+明日は試験があるので、今晩は勉強し（　　）。|なければなりません|なくてもいいです|てはいけません|たがります|〜なければなりません = harus. 「Karena besok ujian, malam ini saya harus belajar.」
+雨が（　　）も、試合はします。|降って|降った|降る|降り|Vて + も = meskipun. 「Meskipun hujan, pertandingan tetap diadakan.」
+窓の外を見る（　　）、雪が降っていました。|と|ば|なら|ので|〜と + kalimat lampau = ketika ..., ternyata ... 「Ketika saya melihat ke luar jendela, ternyata salju sedang turun.」
+すみません、この機械の使い方を教えて（　　）か。|いただけません|さしあげません|まいりません|おりません|〜ていただけませんか = bisakah Anda... (permintaan sopan). 「Permisi, bisakah Anda mengajari cara memakai mesin ini?」
+旅行の前に、ホテルを予約して（　　）ください。|おいて|あって|いて|おきて|Vて + おく = melakukan sesuatu sebagai persiapan. 「Sebelum berwisata, tolong pesan hotel terlebih dahulu.」
+寝坊して、もう少しで電車に（　　）ところでした。|乗り遅れる|乗り遅れた|乗り遅れて|乗り遅れ|Vkamus + ところでした = hampir saja... 「Karena kesiangan, saya hampir saja ketinggalan kereta.」
+田中さんは「行きます」と言っていましたから、パーティーに来る（　　）です。|はず|ため|ばかり|まま|〜はずです = seharusnya (berdasarkan alasan yang jelas). 「Tanaka sudah bilang akan datang, jadi seharusnya dia datang ke pesta.」
+日本に来た（　　）のころは、日本語が全然分かりませんでした。|ばかり|だけ|しか|ほど|Vた + ばかり = baru saja. 「Waktu baru datang ke Jepang, saya sama sekali tidak mengerti bahasa Jepang.」
+字が小さくて、読み（　　）です。|にくい|やすい|たい|そう|Vます-stem + にくい = sulit di-. 「Hurufnya kecil, jadi sulit dibaca.」
+彼がどこに住んでいる（　　）、知りません。|か|が|を|の|Kalimat tanya yang disisipkan + か. 「Saya tidak tahu di mana dia tinggal.」
+明日、晴れる（　　）いいですね。|と|ので|のに|から|〜といい(です)ね = semoga... 「Semoga besok cerah, ya.」
+あの人は先生の（　　）話し方をします。|ような|そうな|ために|ばかり|Kata benda + の + ような = seperti. 「Orang itu berbicara seperti seorang guru.」
+部長、少し休ませて（　　）か。|いただけません|さしあげません|もらいません|あげません|〜させていただけませんか = bolehkah saya... (minta izin dengan sopan). 「Pak kepala bagian, bolehkah saya istirahat sebentar?」
+大切なかさを電車に忘れて（　　）。|しまいました|おきました|みました|ありました|〜てしまう = tanpa sengaja/menyesal. 「Payung kesayangan saya ketinggalan di kereta.」
+弟はゲーム（　　）していて、ぜんぜん勉強しません。|ばかり|しか|まで|ほど|〜ばかりする = terus-menerus hanya melakukan... 「Adik terus-terusan main game, sama sekali tidak belajar.」 しか harus diikuti bentuk negatif.
+明日のパーティーに行ける（　　）、まだ分かりません。|かどうか|かも|ように|ために|〜かどうか = apakah ... atau tidak. 「Saya belum tahu apakah bisa pergi ke pesta besok.」
+妹は新しいかばんをほし（　　）います。|がって|そうで|たくて|くて|ほしがる = (orang ketiga) menginginkan. 「Adik perempuan saya menginginkan tas baru.」
+来年から、毎朝ジョギングをする（　　）にしました。|こと|もの|ところ|はず|〜ことにする = memutuskan (keputusan sendiri). 「Saya memutuskan untuk jogging setiap pagi mulai tahun depan.」
+4月から大阪の会社で働く（　　）になりました。|こと|もの|ため|はず|〜ことになる = sudah diputuskan (oleh pihak lain/keadaan). 「Mulai April saya akan bekerja di perusahaan di Osaka.」
+体のために、エレベーターを使わない（　　）にしています。|よう|ため|はず|まま|〜ようにしている = berusaha membiasakan diri. 「Demi kesehatan, saya berusaha tidak memakai lift.」
+この漢字の読み（　　）を教えてください。|方|中|間|所|Vます-stem + 方 (かた) = cara. 「Tolong ajari cara membaca kanji ini.」
+ゆうべはテレビをつけた（　　）寝てしまいました。|まま|ながら|ところ|ばかり|Vた + まま = dalam keadaan (tetap)... 「Semalam saya tertidur dengan TV masih menyala.」
+A「もしもし、今どこですか。」B「今、家を出る（　　）です。すぐ行きます。」|ところ|まま|ばかり|はず|Vkamus + ところです = baru akan/hendak... 「Sekarang saya baru mau keluar rumah. Segera ke sana.」
+分からない言葉は、辞書で調べて（　　）ください。|みて|みせて|あって|おって|Vて + みる = mencoba... 「Kata yang tidak kamu pahami, coba cari di kamus.」
+夏休みの（　　）に、国へ帰ります。|間|ながら|まで|ほど|〜の間に = selama/dalam kurun waktu... 「Selama liburan musim panas, saya pulang ke negara asal.」
+レポートは金曜日（　　）出してください。|までに|まで|ので|のに|〜までに = paling lambat (batas waktu). 「Tolong kumpulkan laporan paling lambat hari Jumat.」 まで = sampai (tindakan berlangsung terus).
+今年の夏は、去年（　　）暑くないです。|ほど|だけ|しか|まで|A は B ほど〜ない = A tidak se-... B. 「Musim panas tahun ini tidak sepanas tahun lalu.」
+A「電車とバスと、どちらが早いですか。」B「電車の（　　）早いです。」|ほうが|より|ほど|だけ|〜のほうが = (yang) lebih... 「Kereta lebih cepat.」
+駅へ行く（　　）、この道をまっすぐ行ってください。|なら|ても|ので|まま|〜なら = kalau (menanggapi topik/rencana lawan bicara). 「Kalau mau ke stasiun, jalan lurus saja di jalan ini.」
+この時計、もう少し（　　）ば、買うんですが。|安けれ|安い|安く|安かっ|Adjektiva-i bentuk ば: 安い → 安ければ. 「Kalau jam ini sedikit lebih murah, saya akan membelinya.」
+田中さんは病気（　　）です。今日は休んでいますよ。|らしい|そう|よう|みたいな|Kata benda + らしい = kabarnya/tampaknya. 「Sepertinya Tanaka sakit. Hari ini dia tidak masuk.」
+山田さんは来週、国へ帰る（　　）です。|そう|そうな|ような|らしく|Bentuk biasa + そうです = katanya. 「Katanya Yamada akan pulang ke negaranya minggu depan.」
+先生、どうぞこちらにお座り（　　）。|ください|します|いたします|もうします|お + Vます-stem + ください = silakan (hormat). 「Bu guru, silakan duduk di sini.」
+母は私に毎日ピアノを練習（　　）。|させます|されます|させられます|しています|Kausatif させる = menyuruh/membuat seseorang melakukan. 「Ibu menyuruh saya berlatih piano setiap hari.」
+帰るとき雨に（　　）、服がぬれてしまいました。|降られて|降らせて|降って|降らせられて|雨に降られる = kehujanan (pasif penderitaan). 「Saat pulang saya kehujanan, jadi baju saya basah.」
+すみませんが、窓を開けて（　　）か。|くれません|あげません|さしあげません|やりません|〜てくれませんか = maukah Anda... (permintaan). 「Maaf, maukah kamu membuka jendela?」
+彼は何も食べ（　　）、学校へ行きました。|ずに|なくて|ないと|なければ|〜ずに = 〜ないで = tanpa... 「Dia pergi ke sekolah tanpa makan apa pun.」
+明日は雪が降る（　　）しれません。|かも|でしょう|そう|はず|〜かもしれません = mungkin. 「Besok mungkin turun salju.」
+あんなにまじめな人が、うそをつく（　　）ありません。|はずが|ためが|ようが|ばかりが|〜はずがない = tidak mungkin. 「Tidak mungkin orang sejujur itu berbohong.」
+A「飲み物は何に（　　）か。」B「コーヒーにします。」|します|なります|あります|いきます|〜にする = memilih, memutuskan. 「Mau pilih minuman apa?」「Saya pilih kopi.」
+`;
+
+/* Format 文の組み立て: awal | potongan1/2/3/4 (urutan benar) | akhir | posisi ★ (1-4) | arti */
+const KUMITATE = `
+あそこで|本を/読んで/いる/人|は、田中さんです。|3|Orang yang sedang membaca buku di sana adalah Tanaka.
+わたしは今、|きのう/友だちに/貸して/もらった|本を読んでいます。|2|Sekarang saya sedang membaca buku yang kemarin dipinjamkan teman.
+母が|作って/くれた/ケーキは/とても|おいしかったです。|3|Kue yang dibuatkan ibu sangat enak.
+日本へ|行った/ことが/ある/人は|手を上げてください。|2|Yang pernah pergi ke Jepang, silakan angkat tangan.
+雨が|降り/そう/だから/かさを|持って行きましょう。|3|Sepertinya akan hujan, jadi mari bawa payung.
+駅に|着いたら/すぐ/電話を/して|ください。|2|Begitu sampai di stasiun, segera telepon, ya.
+これは|わたしが/生まれた/町で/とった|写真です。|3|Ini foto yang saya ambil di kota tempat saya lahir.
+田中さんが|何時に/来るか/知って/います|か。|2|Apakah kamu tahu jam berapa Tanaka datang?
+先生に|言われた/ことを/忘れない/ように|メモしました。|3|Saya mencatat supaya tidak lupa apa yang dikatakan guru.
+夏休みは|海へ/行ったり/山に/登ったり|したいです。|2|Liburan musim panas saya ingin pergi ke laut, mendaki gunung, dan sebagainya.
+この部屋は|暗くて/本を/読む/のが|たいへんです。|3|Kamar ini gelap, jadi susah untuk membaca buku.
+弟は|宿題を/しないで/寝て/しまいました|。|3|Adik tertidur tanpa mengerjakan PR.
+わたしの|夢は/世界中を/旅行する/こと|です。|3|Impian saya adalah berkeliling dunia.
+窓を|開けた/まま/出かけて/しまいました|。|2|Saya pergi dengan jendela masih terbuka.
+彼女は|日本語が/上手に/話せる/ように|毎日練習しています。|3|Dia berlatih setiap hari supaya bisa berbicara bahasa Jepang dengan lancar.
+母に|部屋を/そうじ/する/ように|言われました。|3|Saya disuruh ibu membersihkan kamar.
+先週|友だちと/見に/行った/映画は|とてもおもしろかったです。|3|Film yang saya tonton bersama teman minggu lalu sangat menarik.
+これは|母が/若い/ときに/着ていた|着物です。|3|Ini kimono yang dipakai ibu waktu masih muda.
+私は|日本の/アニメを/見る/のが|大好きです。|2|Saya sangat suka menonton anime Jepang.
+駅から|学校まで/歩いて/どのくらい/かかり|ますか。|3|Dari stasiun ke sekolah, kira-kira berapa lama kalau berjalan kaki?
+明日は|朝が/早い/ので/今夜は|早く寝ます。|2|Besok harus pagi-pagi, jadi malam ini saya tidur cepat.
+この|問題は/むずかし/すぎて/だれも|答えられませんでした。|3|Soal ini terlalu sulit sampai tidak ada yang bisa menjawab.
+`;
+
+/* 文章の文法: 【１】〜【４】 = bagian kosong. qs: [benar, pengecoh x3, pembahasan] */
+const B = (title, text, qs) => ({title, text, qs});
+const BUNSHOU_PASSAGES = [
+B('日本の電車', `日本に来て、わたしが一番おどろいたのは電車です。日本の電車は、ほとんど時間どおりに来ます。【１】、駅もとてもきれいです。
+
+わたしの国では、電車が10分や20分おくれることは【２】。ですから、はじめて日本で電車に乗ったとき、時間どおりに来たので、とてもびっくりしました。
+
+でも、朝の電車はとてもこんでいます。はじめは人が多くて、【３】。今はもうなれましたが、それでも、なるべく朝早く家を出て、こんでいない電車に乗る【４】。`, [
+["それに","でも","だから","では","それに = selain itu (menambahkan hal positif). Kalimat sebelumnya memuji kereta tepat waktu, lalu ditambah 'stasiunnya juga bersih'."],
+["めずらしくありません","めずらしいです","ありませんでした","ないでしょう","Di negara penulis, keterlambatan 10–20 menit 'bukan hal langka' (sering terjadi). Itulah sebabnya ia kaget saat kereta di Jepang datang tepat waktu."],
+["乗るのが大変でした","乗りやすかったです","乗ってみたかったです","乗らなくてもよかったです","Karena keretanya penuh sesak (人が多くて), yang logis adalah 'naiknya susah' (乗るのが大変でした)."],
+["ようにしています","ところです","はずです","ばかりです","〜ようにしている = berusaha membiasakan diri. 「Saya berusaha keluar rumah pagi-pagi dan naik kereta yang tidak penuh.」"]]),
+B('わたしのしゅみ', `わたしのしゅみは料理です。国にいたときは、母が毎日料理を作って【１】ので、わたしはあまり料理をしませんでした。
+
+日本に来てから、一人で住んでいるので、自分で料理を【２】。はじめは、なかなか上手に作れませんでしたが、インターネットで作り方を調べて、何回も練習しました。
+
+先週、クラスの友だちを家に呼んで、国の料理を作りました。友だちは「おいしい」と言って、たくさん食べて【３】。とてもうれしかったです。【４】、日本の料理も作れるようになりたいです。`, [
+["くれた","あげた","もらった","やった","Ibu (orang lain) memasak untuk saya → 母が作ってくれた. もらった membutuhkan subjek 'saya' dengan partikel に."],
+["するようになりました","したことがありません","してはいけません","しなくてもいいです","Setelah tinggal sendiri di Jepang, penulis 'jadi mulai memasak sendiri' (〜ようになる = perubahan kebiasaan)."],
+["くれました","あげました","もらいました","いただきました","Subjeknya 友だちは (teman) yang makan untuk menyenangkan saya → 食べてくれました."],
+["これから","さっき","このあいだ","むかし","これから = mulai sekarang/ke depannya. Kalimat ini menyatakan harapan ke depan (〜なりたいです)."]]),
+B('日本のお正月', `今年のお正月は、日本人の友だちの家で【１】。友だちのお母さんが、お正月の特別な料理を作ってくれました。この料理は「おせち料理」と言って、一つ一つの食べ物に意味があるそうです。
+
+料理を食べたあとで、みんなで近くの神社へ行きました。神社には人がたくさんいて、【２】おまいりできませんでした。30分ぐらい待って、やっとおまいりすることができました。わたしは、日本語が上手に【３】ようにお願いしました。
+
+国のお正月とはちがうことが多くて、とても楽しかったです。来年のお正月は、友だちをわたしの国に【４】と思っています。`, [
+["すごしました","すごしています","すごすつもりです","すごしたことがあります","Ceritanya tentang Tahun Baru yang sudah lewat (作ってくれました), jadi bentuk lampau すごしました (menghabiskan waktu)."],
+["なかなか","すぐに","よく","もうすぐ","なかなか + negatif = tidak kunjung bisa. Karena ramai, ia 'tidak kunjung bisa berdoa' dan baru bisa setelah menunggu 30 menit. (おまいり = berdoa di kuil)"],
+["なれる","なれた","なれて","なれば","〜ように diawali bentuk kamus: 上手になれるように = supaya bisa menjadi pandai."],
+["しょうたいしたい","しょうたいされたい","しょうたいしてもらいたい","しょうたいさせたい","Penulis ingin mengundang temannya ke negaranya → 友だちを…しょうたいしたい."]]),
+B('町の図書館', `わたしの家の近くに、新しい図書館ができました。とても広くて、本の数も多いです。【１】、コーヒーを飲みながら本が読める場所もあります。
+
+わたしは毎週土曜日、この図書館へ行きます。日本語の本はまだむずかしいので、子どもの本【２】読んでいません。子どもの本は字が大きくて、絵もあるので、【３】です。
+
+先月、図書館のカードを作りました。このカードがあれば、一度に10さつまで本を【４】ことができます。`, [
+["それに","しかし","だから","たとえば","それに = selain itu. Menambah kelebihan perpustakaan: luas, bukunya banyak, dan ada tempat membaca sambil minum kopi."],
+["しか","だけ","を","で","しか + negatif = hanya. 「Saya hanya membaca buku anak-anak.」 だけ tidak dipakai dengan 読んでいません dalam arti ini."],
+["読みやすい","読みにくい","読みたがる","読むつもり","Hurufnya besar dan ada gambar → 'mudah dibaca' (読みやすい)."],
+["借りる","貸す","返す","買う","Dengan kartu perpustakaan, kita bisa meminjam (借りる) sampai 10 buku sekaligus."]]),
+B('はじめての雪', `わたしの国は一年中暑いので、雪を見たことがありませんでした。去年の12月、日本ではじめて雪を見ました。
+
+その日の朝、窓を開けると、外が【１】白くなっていました。わたしはうれしくて、すぐに外に出ました。雪はとてもつめたかったですが、【２】きれいでした。
+
+となりに住んでいる子どもたちが雪で遊んでいたので、わたしもいっしょに遊ばせて【３】。雪で小さい人形を作ったり、雪を投げたりしました。
+
+でも、次の日、道が【４】、転んでしまいました。雪の日は気をつけて歩かなければなりませんね。`, [
+["すっかり","やっと","なかなか","たまに","すっかり = sepenuhnya. 「Di luar sudah sepenuhnya menjadi putih.」"],
+["とても","ちっとも","ぜんぜん","あまり","Kalimat positif (きれいでした) memakai とても. ちっとも/ぜんぜん/あまり harus diikuti bentuk negatif."],
+["もらいました","くれました","あげました","させました","〜させてもらう = diizinkan/diperbolehkan. 「Saya diperbolehkan ikut bermain bersama anak-anak.」"],
+["すべりやすくて","すべりにくくて","すべりたくて","すべらせて","Jalannya licin (すべりやすい) sehingga penulis terjatuh (転んでしまいました)."]]),
+];
+
+/* 読解. qs: [pertanyaan, benar, pengecoh x3, pembahasan] */
+const P = (kind, title, text, qs) => ({kind, title, text, qs});
+const PASSAGES = [
+P('短文', 'メモ（会議の場所）', `山田さん
+
+きょうの会議は、会議室が使えないので、２階の小さい部屋に変わりました。時間は同じで、３時からです。会議で使うプリントは、わたしがもうコピーしておきました。山田さんは、会議が始まる前に、パソコンをその部屋に持って行ってください。
+
+田中`, [
+["山田さんは、会議の前に何をしなければなりませんか。","パソコンを２階の小さい部屋に持って行く。","会議で使うプリントをコピーする。","会議室を使えるようにする。","会議の時間を田中さんに知らせる。","Kalimat terakhir meminta Yamada membawa komputer ke ruangan kecil di lantai 2 sebelum rapat. Fotokopi sudah dikerjakan Tanaka (コピーしておきました), dan waktunya tetap pukul 3."]]),
+P('短文', '毎朝のジョギング', `わたしは毎朝、家の近くの公園を走っています。はじめは10分走るだけでつかれてしまいましたが、今は30分走っても、あまりつかれません。先週から、となりの家の木村さんもいっしょに走るようになりました。一人で走るより、二人で話しながら走るほうが楽しいです。`, [
+["この人について、正しいものはどれですか。","前より長い時間走れるようになった。","毎朝、木村さんの家まで走っている。","今も10分走るとつかれてしまう。","一人で走るほうが好きだ。","Dulu lari 10 menit saja sudah capek, sekarang 30 menit pun tidak terlalu capek, jadi ia bisa berlari lebih lama. Ia juga merasa lari berdua sambil mengobrol lebih menyenangkan."]]),
+P('短文', '図書館からのお知らせ', `図書館からのお知らせ
+
+来月１日から、図書館が開いている時間が変わります。
+月曜日から金曜日は朝９時から夜８時まで、土曜日と日曜日は朝10時から夕方５時までです。
+また、毎月最後の水曜日は休みになります。
+本を返すときは、図書館が休みの日でも、入口の横にある「本を返すポスト」に入れることができます。`, [
+["このお知らせから分かることは何ですか。","図書館が休みの日でも、本を返すことができる。","来月から、土曜日は夜８時まで開いている。","来月から、毎週水曜日は休みになる。","本を返すときは、図書館の中に入らなければならない。","Buku bisa dikembalikan lewat kotak di samping pintu masuk meskipun perpustakaan libur. Sabtu–Minggu tutup pukul 5 sore, dan yang libur hanya Rabu terakhir setiap bulan."]]),
+P('短文', 'パーティーのメール', `リンさん
+
+来週の土曜日、わたしの家でパーティーをします。ほかのクラスの友だちも来ます。料理はわたしが作りますから、リンさんは何も持って来なくていいですよ。でも、もしよかったら、リンさんの国の歌を教えてください。みんなで歌いたいです。
+来られるかどうか、水曜日までにメールで教えてくださいね。
+
+マリア`, [
+["リンさんは、水曜日までに何をしなければなりませんか。","パーティーに行けるかどうか、マリアさんに知らせる。","パーティーで食べる料理を作る。","ほかのクラスの友だちにメールを送る。","マリアさんに国の歌を教える。","「来られるかどうか、水曜日までにメールで教えてください」: Lin harus mengabari apakah bisa datang. Mengajarkan lagu hanya permintaan opsional (もしよかったら) dan dilakukan saat pesta."]]),
+P('短文', 'スマートフォンで読む本', `わたしは、スマートフォンで本を読むのが好きです。重い本を持って歩かなくてもいいし、夜、部屋の電気を消しても読めるからです。でも、目がつかれやすいので、長い時間読むときは、紙の本を読むようにしています。`, [
+["この人は、どうして長い時間読むときに紙の本を読みますか。","スマートフォンで読むと、目がつかれやすいから。","紙の本は重くないから。","夜、電気を消しても読めるから。","スマートフォンで読むのがきらいだから。","「目がつかれやすいので、長い時間読むときは、紙の本を読むようにしています」: karena membaca di ponsel membuat mata cepat lelah."]]),
+P('短文', '駅前のパン屋', `駅前に新しいパン屋ができました。店は朝７時に開きます。いちばん人気があるのはカレーパンで、10時ごろにはもう全部なくなってしまうことが多いそうです。わたしも先週の土曜日の11時ごろに行きましたが、買えませんでした。今度は早く起きて、店が開く時間に行くつもりです。`, [
+["この人は、どうしてカレーパンが買えませんでしたか。","店に行った時間がおそかったから。","土曜日は店が休みだったから。","カレーパンはあまり人気がないから。","朝７時に店が開いていなかったから。","Kari-pan biasanya sudah habis sekitar pukul 10, sedangkan ia datang sekitar pukul 11, jadi ia datang terlambat."]]),
+P('中文', '町の祭り', `わたしは去年の９月に日本に来ました。日本に来てから一番楽しかったのは、10月にあった町の祭りです。
+
+祭りの日、となりに住んでいる佐藤さんが「いっしょに行きませんか」とさそってくれました。佐藤さんは、わたしにゆかたを貸してくれて、着方も教えてくれました。はじめてゆかたを着たので、とてもうれしかったです。
+
+祭りでは、たくさんの人がおどっていました。わたしは見ているだけのつもりでしたが、佐藤さんに「いっしょにおどりましょう」と言われて、おどりの中に入りました。おどり方がぜんぜん分からなくて、はずかしかったですが、まわりの人がやさしく教えてくれました。30分ぐらいおどると、少しずつ上手になりました。
+
+祭りのあとで、佐藤さんは「来年は、あなたが国の友だちにおどりを教えてあげてください」と言いました。来年は国から友だちが遊びに来るので、いっしょに祭りに行って、今年習ったおどりを教えたいと思っています。`, [
+["祭りの日、佐藤さんはこの人に何をしてくれましたか。","ゆかたを貸して、着方を教えてくれた。","新しいゆかたを買ってくれた。","おどっているところの写真をとってくれた。","国の友だちを祭りにさそってくれた。","Paragraf 2: 佐藤さんは、わたしにゆかたを貸してくれて、着方も教えてくれました — Sato meminjamkan yukata dan mengajari cara memakainya."],
+["この人は、どうしてはずかしかったのですか。","おどり方がまったく分からなかったから。","はじめてゆかたを着たから。","一人でおどらなければならなかったから。","佐藤さんがおどらなかったから。","Paragraf 3: おどり方がぜんぜん分からなくて、はずかしかった — ia malu karena sama sekali tidak tahu cara menari. Memakai yukata pertama kali justru membuatnya senang."],
+["この人は来年、何をしたいと思っていますか。","国から来る友だちに、祭りのおどりを教えたい。","佐藤さんといっしょに国へ帰りたい。","自分の国の祭りに佐藤さんをさそいたい。","祭りでゆかたを売りたい。","Kalimat terakhir: tahun depan temannya datang dari negara asal, dan ia ingin pergi ke festival bersama lalu mengajarkan tarian yang dipelajarinya tahun ini."]]),
+P('中文', 'わたしのアルバイト', `わたしは大学に入ってから、駅の近くのレストランでアルバイトをしています。週に３回、夕方５時から９時まで働いています。
+
+はじめのころは、失敗ばかりしていました。お客さんの注文をまちがえたり、お皿を落として割ったりしました。店長にしかられて、やめたいと思ったこともあります。でも、先輩の林さんが「わたしも最初はそうだったよ」と言って、仕事のやり方を一つずつていねいに教えてくれました。
+
+今は仕事にもなれて、新しく入った人に仕事を教えることもあります。アルバイトをして、お金をもらうことの大変さが分かりました。それから、お客さんに「ありがとう。おいしかったよ」と言われると、とてもうれしくなります。
+
+来年からは大学の勉強がいそがしくなるので、アルバイトは週に２回にするつもりです。でも、この店で働くのは続けたいと思っています。`, [
+["はじめのころ、この人はどうしてアルバイトをやめたいと思いましたか。","失敗が多くて、店長にしかられたから。","夕方から夜まで働くのが大変だったから。","先輩の林さんとなかよくできなかったから。","お客さんに「おいしくない」と言われたから。","Paragraf 2: ia sering melakukan kesalahan (salah pesanan, memecahkan piring) dan dimarahi manajer toko, sehingga sempat ingin berhenti."],
+["「わたしも最初はそうだったよ」とありますが、どういう意味ですか。","林さんも、はじめはたくさん失敗した。","林さんも、はじめはアルバイトをしたくなかった。","林さんも、はじめは店長に仕事を教えてもらった。","林さんも、はじめは週に３回働いていた。","そう merujuk pada keadaan penulis saat itu: sering gagal/melakukan kesalahan. Hayashi bermaksud 'dulu saya juga sering salah seperti itu'."],
+["この人は来年からどうするつもりですか。","働く日を少なくして、同じ店でアルバイトを続ける。","アルバイトをやめて、大学の勉強をがんばる。","ほかの店でアルバイトを始める。","毎日、夕方５時から９時まで働く。","Paragraf terakhir: karena kuliah makin sibuk, ia akan bekerja 2 kali seminggu, tetapi tetap ingin bekerja di toko yang sama."]]),
+P('情報検索', '料理教室のお知らせ', `さくら市民センター　料理教室のお知らせ
+
+Ａ　日本の家庭料理
+　　月曜日　10:00～12:00　1,500円
+Ｂ　かんたんケーキ
+　　水曜日　18:30～20:30　2,000円
+Ｃ　世界の料理
+　　土曜日　10:00～12:30　2,500円
+Ｄ　子どもといっしょに料理
+　　日曜日　13:00～15:00　大人1,500円／子ども800円
+
+※材料のお金は、上の料金に入っています。
+※申し込みは、教室の１週間前までに、電話でお願いします。
+　さくら市民センター（電話 012-345-6789）`, [
+["ワンさんは、月曜日から金曜日まで、毎日夜９時まで仕事があります。土曜日と日曜日は、午前中だけ時間があります。ワンさんが出られる教室はどれですか。","Ｃ","Ａ","Ｂ","Ｄ","Senin–Jumat Wang bekerja sampai jam 9 malam, jadi A (Senin pagi) dan B (Rabu malam) tidak bisa. Akhir pekan ia hanya punya waktu pagi, jadi D (Minggu pukul 13:00) juga tidak bisa. Jawabannya C (Sabtu 10:00–12:30)."],
+["山田さんは、６才のむすめといっしょにＤの教室に出たいと思っています。二人でいくら払いますか。","2,300円","1,500円","800円","3,000円","Dewasa 1.500 yen + anak 800 yen = 2.300 yen. Biaya bahan sudah termasuk (材料のお金は料金に入っています)."]]),
+P('情報検索', '市民プールの案内', `みどり市民プール　ご利用案内
+
+開いている時間：9:00～21:00（入ることができるのは20:00まで）
+休み：毎週火曜日（火曜日が祝日のときは、次の日が休み）
+
+料金（２時間まで）
+　大人 …………………… 400円
+　中学生・高校生 ……… 200円
+　小学生 ………………… 100円
+　小学生より小さい子ども … 無料（お金はいりません）
+
+※小学３年生までの子どもは、大人といっしょに入ってください。
+※水着とぼうしが必要です。`, [
+["大人２人と、小学２年生の子ども１人、５才の子ども１人でプールに行きます。全部でいくらですか。","900円","1,000円","800円","1,100円","400 × 2 = 800 yen, ditambah anak SD 100 yen, dan anak 5 tahun gratis (無料). Totalnya 900 yen."],
+["このプールについて、正しいものはどれですか。","夜８時半に行っても、プールに入ることはできない。","火曜日が祝日のときは、火曜日に休む。","小学１年生は、一人でプールに入ることができる。","ぼうしを持って行かなくてもいい。","Masuk hanya sampai pukul 20:00, jadi pukul 20:30 sudah tidak bisa masuk. Jika Selasa hari libur nasional, liburnya pindah ke hari berikutnya; anak sampai kelas 3 SD wajib bersama orang dewasa; topi renang wajib."]]),
+P('短文', 'ゴミの出し方', `マンションに住んでいるみなさんへ
+
+ゴミを出す日が変わります。来月から、燃えるゴミは月曜日と木曜日、びんとかんは水曜日に出してください。ゴミは、朝８時までに、決められた場所に出してください。前の日の夜に出してはいけません。
+
+管理人`, [
+["このお知らせから、分かることは何ですか。","びんとかんは、水曜日の朝８時までに出す。","燃えるゴミは、毎日出してもいい。","ゴミは、前の日の夜に出したほうがいい。","来月から、ゴミは木曜日だけ出す。","Botol dan kaleng dibuang hari Rabu, paling lambat pukul 8 pagi. Sampah yang bisa dibakar (燃えるゴミ) dibuang Senin & Kamis, dan dilarang membuang sampah malam sebelumnya."]]),
+P('短文', '先生へのメール', `先生
+
+山田です。今朝、電車が事故で止まってしまって、９時の授業に間に合いそうもありません。今、駅でバスを待っています。10時ごろ学校に着くと思います。すみませんが、今日の宿題は、学校に着いたら先生の部屋に持って行きます。
+
+山田`, [
+["山田さんは、学校に着いたら何をしますか。","宿題を先生の部屋に持って行く。","駅でバスを待つ。","９時の授業に出る。","先生に電話をする。","Kalimat terakhir: 学校に着いたら先生の部屋に持って行きます — setelah tiba, ia akan membawa PR ke ruang guru. Kelas jam 9 tidak akan terkejar."]]),
+P('短文', '自転車で会社へ', `わたしは毎日、自転車で会社へ行っています。電車で行くと30分かかりますが、自転車で行くと40分かかります。時間は少し長くかかりますが、電車代がいらないし、体にもいいので、自転車で行くことにしています。でも、雨の日は電車で行きます。`, [
+["この人は、どうして自転車で会社へ行っていますか。","お金がかからないし、体にもいいから。","電車より早く会社に着くから。","雨の日でも使えるから。","会社から電車の駅が遠いから。","電車代がいらないし、体にもいい: tidak perlu ongkos kereta dan baik untuk kesehatan. Bersepeda justru lebih lama (40 menit), dan saat hujan ia naik kereta."]]),
+P('短文', 'ルームメイトのメモ', `ジョンさん
+
+ジョンさんが出かけているとき、荷物が届きました。わたしが受け取って、ジョンさんの部屋の前に置いておきました。それから、午後３時ごろ、田中さんから電話がありました。明日の約束の時間を１時間おそくしたいそうです。田中さんに電話してください。
+
+マリー`, [
+["ジョンさんは、このメモを読んだあと、何をしなければなりませんか。","田中さんに電話をする。","荷物を受け取りに行く。","明日の約束の時間を１時間早くする。","マリーさんの部屋に荷物を置く。","Paket sudah diterima Marie dan diletakkan di depan kamar John. Yang diminta: 田中さんに電話してください (telepon Tanaka). Waktu janji ingin dimundurkan 1 jam, bukan dimajukan."]]),
+P('短文', '美術館の案内', `さくら美術館のご案内
+
+・開いている時間：午前10時～午後６時（金曜日は午後８時まで）
+・休み：月曜日
+・料金：大人 800円、学生 500円（学生証を見せてください）、小学生より小さい子どもは無料
+・美術館の中で写真をとることはできません。`, [
+["この案内について、正しいものはどれですか。","金曜日は、夜７時でも入ることができる。","月曜日は、午後６時まで開いている。","学生は、学生証がなくても500円で入れる。","美術館の中で写真をとってもいい。","Hari Jumat buka sampai pukul 8 malam, jadi pukul 7 masih bisa masuk. Senin libur, pelajar harus menunjukkan kartu pelajar, dan dilarang memotret."]]),
+P('短文', '朝ご飯', `わたしは、朝ご飯をしっかり食べるようにしています。朝ご飯を食べないと、昼まで元気が出なくて、仕事がよくできないからです。いそがしい朝は、パンと牛乳だけのときもありますが、何も食べないで家を出ることはありません。`, [
+["この人について、正しいものはどれですか。","朝はいそがしくても、何か食べてから家を出る。","朝ご飯は、いつもパンと牛乳だけだ。","朝ご飯を食べないで、昼ご飯をたくさん食べる。","朝ご飯を食べると、仕事ができなくなる。","何も食べないで家を出ることはありません = tidak pernah keluar rumah tanpa makan apa pun. Roti dan susu hanya kadang-kadang (〜ときもあります)."]]),
+P('短文', 'お礼の手紙', `鈴木先生
+
+先日は、日本語のスピーチ大会のために、何回も練習を手伝ってくださって、ありがとうございました。大会では、緊張して少しまちがえてしまいましたが、２番になることができました。先生のおかげです。来年は１番になれるように、もっとがんばります。
+
+リン`, [
+["リンさんは、どうして鈴木先生にこの手紙を書きましたか。","スピーチの練習を手伝ってもらったお礼を言うため。","スピーチ大会で１番になったことを知らせるため。","来年のスピーチ大会にさそうため。","スピーチをまちがえたことをあやまるため。","Surat ini ucapan terima kasih (ありがとうございました) karena guru membantu latihan pidato. Lin meraih juara 2, bukan juara 1. (緊張する = gugup)"]]),
+P('短文', 'エレベーターのお知らせ', `お知らせ
+
+５月20日（水）の午前９時から12時まで、エレベーターの点検をします。この時間は、エレベーターを使うことができません。階段を使ってください。重い荷物がある方は、前の日までに管理人にれんらくしてください。お手伝いします。`, [
+["重い荷物がある人は、どうしなければなりませんか。","５月19日までに管理人にれんらくする。","５月20日の午前中にエレベーターを使う。","５月20日の12時までに荷物を運ぶ。","自分で階段を使って荷物を運ぶ。","前の日までに管理人にれんらくしてください: paling lambat sehari sebelumnya (19 Mei) hubungi pengelola, nanti dibantu. (点検 = pemeriksaan/perawatan)"]]),
+P('短文', '動物が好き', `わたしのアパートでは、犬やねこを飼うことができません。でも、わたしは動物が大好きなので、週末はよく近くのペットショップへ行って、子犬を見ています。いつか、ペットを飼うことができる家に引っ越したいと思っています。`, [
+["この人は、どうして週末にペットショップへ行きますか。","動物が好きで、子犬を見たいから。","ペットショップでアルバイトをしているから。","子犬を買って、アパートで飼いたいから。","ペットを飼うことができる家をさがしているから。","動物が大好きなので…子犬を見ています: karena sangat suka binatang, ia pergi melihat anak anjing. Apartemennya melarang hewan peliharaan. (飼う = memelihara)"]]),
+P('中文', 'はじめての一人旅', `わたしは先月、はじめて一人で旅行をしました。行ったのは、日本の北のほうにある小さい町です。
+
+その町へ行くには、電車を２回乗りかえなければなりません。わたしは乗りかえの駅で、どの電車に乗ればいいか分からなくなってしまいました。困っていると、駅員さんが「どこへ行きますか」と声をかけてくれて、ホームまでいっしょに来てくれました。
+
+町に着いてから、古いお寺を見たり、有名なそばを食べたりしました。旅館の人たちもとても親切で、町のおすすめの場所を地図に書いてくれました。
+
+一人の旅行は少し心配でしたが、いろいろな人に助けてもらって、とても楽しい旅行になりました。今度は、友だちにこの町を紹介して、いっしょに来たいと思っています。`, [
+["この人は、乗りかえの駅でどうして困りましたか。","乗る電車が分からなくなったから。","電車がなかなか来なかったから。","切符をなくしてしまったから。","駅員さんがいなかったから。","Paragraf 2: どの電車に乗ればいいか分からなくなってしまいました — ia bingung kereta mana yang harus dinaiki."],
+["駅員さんは、この人に何をしてくれましたか。","ホームまでいっしょに行ってくれた。","町の地図を書いてくれた。","電車の切符を買ってくれた。","有名なそばの店を教えてくれた。","駅員さんが…ホームまでいっしょに来てくれました. Yang menggambar peta adalah orang-orang di penginapan (旅館の人たち)."],
+["この人は、今度どうしたいと思っていますか。","友だちといっしょに、またこの町に来たい。","また一人でこの町に来たい。","ほかの町へ一人で旅行したい。","駅員になって、旅行する人を助けたい。","Kalimat terakhir: 友だちにこの町を紹介して、いっしょに来たい — ingin mengenalkan kota ini kepada teman dan datang bersama."]]),
+P('中文', '漢字の勉強', `わたしは日本語を勉強して２年になります。はじめは、ひらがなを覚えるのも大変でしたが、今はかんたんな本が読めるようになりました。
+
+わたしが一番むずかしいと思うのは、漢字です。漢字は数が多くて、読み方もたくさんあります。毎日10個ずつ覚えるようにしていますが、次の週になると、もう忘れてしまうこともあります。
+
+そこで、先生に相談しました。先生は「覚えた漢字を使って、毎日日記を書いてみたらどうですか」と教えてくださいました。それから、わたしは毎晩、短い日記を書いています。自分で使った漢字は、なかなか忘れません。
+
+今年の12月には、日本語能力試験のN4を受けるつもりです。合格できるように、これからも毎日日記を続けたいと思います。`, [
+["この人は、漢字の何がむずかしいと言っていますか。","数が多くて、読み方もたくさんあること。","形がきれいに書けないこと。","先生の説明が分からないこと。","毎日10個しか覚えられないこと。","Paragraf 2: 漢字は数が多くて、読み方もたくさんあります — jumlahnya banyak dan cara bacanya juga banyak."],
+["先生は、この人にどんなことを教えましたか。","覚えた漢字を使って、日記を書くこと。","毎日20個ずつ漢字を覚えること。","漢字の本をたくさん読むこと。","同じ漢字を何回も書くこと。","Guru menyarankan: 覚えた漢字を使って、毎日日記を書いてみたらどうですか — coba tulis buku harian memakai kanji yang sudah dihafal."],
+["「自分で使った漢字は、なかなか忘れません」とありますが、どういう意味ですか。","自分で使った漢字は、忘れにくい。","自分で使った漢字は、すぐに忘れてしまう。","自分で使った漢字は、覚えるのに時間がかかる。","自分で使った漢字は、読み方がむずかしい。","なかなか忘れない = tidak mudah lupa = 忘れにくい (sulit terlupakan)."]]),
+P('中文', 'となりの高橋さん', `わたしが今のアパートに引っ越してきたのは、半年前です。引っ越した日、となりの部屋に住んでいる高橋さんにあいさつに行きました。高橋さんは70才ぐらいのおばあさんで、一人で住んでいます。
+
+ある日、わたしがかぜをひいて寝ていると、高橋さんがおかゆを作って持って来てくれました。「一人だと大変でしょう」と言って、薬も買ってきてくれました。わたしは本当にうれしかったです。
+
+それから、わたしたちはよく話をするようになりました。高橋さんは、日本の料理の作り方を教えてくれます。わたしは、高橋さんの家の電気が切れたときや、重い物を運ぶときに手伝っています。
+
+国の家族とは遠くはなれていますが、高橋さんのおかげで、さびしくありません。`, [
+["高橋さんは、この人がかぜをひいたとき、何をしてくれましたか。","おかゆを作って、薬も買ってきてくれた。","病院へいっしょに行ってくれた。","国の家族に電話をしてくれた。","部屋のそうじをしてくれた。","Paragraf 2: Takahashi membawakan bubur (おかゆ) buatannya dan juga membelikan obat."],
+["この人は、高橋さんのためにどんなことをしていますか。","電気が切れたときや、重い物を運ぶときに手伝う。","毎日、料理を作って持って行く。","いっしょに買い物に行って、荷物を持つ。","国の料理の作り方を教える。","Paragraf 3: penulis membantu saat lampu Takahashi mati atau saat harus mengangkat barang berat. Yang mengajari memasak justru Takahashi."],
+["この人は、今どんな気持ちですか。","高橋さんがいるので、さびしくない。","国の家族に会えなくて、さびしい。","引っ越したばかりで、まだ友だちがいない。","高橋さんに料理を教えるのが大変だ。","Kalimat terakhir: 高橋さんのおかげで、さびしくありません — berkat Takahashi, ia tidak kesepian."]]),
+P('情報検索', 'アルバイトの案内', `アルバイトをしませんか
+
+①　コンビニ
+　　22:00～6:00　時給1,300円　週３日以上
+②　レストラン
+　　17:00～22:00　時給1,100円　土・日だけでもOK
+③　本屋
+　　10:00～15:00　時給1,050円　月～金
+④　日本語学校（受付）
+　　9:00～13:00　時給1,200円　土・日だけ
+
+※日本語が少し話せる人。
+※学生は、１週間に28時間までしか働くことができません。`, [
+["チャンさんは大学生です。月曜日から金曜日まで、朝９時から夕方４時まで授業があります。土曜日と日曜日の午前中にアルバイトをしたいです。どれがいいですか。","④","①","②","③","Hanya ④ (sekolah bahasa, 9:00–13:00, khusus Sabtu–Minggu) yang jatuh pada pagi hari di akhir pekan. ② memang bisa akhir pekan, tetapi jamnya sore–malam."],
+["キムさんは、夜はアルバイトができません。平日の昼に働きたいです。どれがいいですか。","③","①","②","④","③ toko buku: Senin–Jumat pukul 10:00–15:00 (siang hari kerja). ① dan ② malam hari, ④ hanya akhir pekan."]]),
+P('情報検索', '映画館の案内', `さくらシネマ　今週の映画
+
+『海の見える町』　10:00／13:30／17:00（２時間）
+『ねこのたび』　　9:30／12:00／14:30（１時間40分）★子ども向け
+『東京の夜』　　　15:00／19:30／21:30（２時間10分）
+
+料金
+　大人 1,800円　高校生・大学生 1,500円　小学生・中学生 1,000円
+　※毎週水曜日は、だれでも1,200円
+　※夜８時からの映画は、大人1,300円`, [
+["土曜日の夜、大人２人で『東京の夜』を見ます。21:30の映画を見ると、全部でいくらですか。","2,600円","3,600円","2,400円","3,000円","Film mulai setelah pukul 8 malam → harga dewasa 1.300 yen. 1.300 × 2 = 2.600 yen. Harga 1.200 yen hanya berlaku hari Rabu."],
+["日曜日に、高校生の兄と小学生の妹が『ねこのたび』を見ます。午後２時に映画館に着きます。何時の映画を見て、二人でいくら払いますか。","14:30の映画で、2,500円","12:00の映画で、2,500円","14:30の映画で、2,000円","14:30の映画で、3,000円","Tiba pukul 14:00, jadi jadwal terdekat 14:30. SMA 1.500 yen + SD 1.000 yen = 2.500 yen."]]),
+P('情報検索', 'クリニックの案内', `みどりクリニック
+
+みてもらえる時間
+　午前 9:00～12:30　／　午後 15:00～18:30
+　※土曜日は午前だけです。
+
+休み：木曜日の午後、日曜日、祝日
+
+・はじめての方は、保険証を持って来てください。
+・電話で予約ができます。予約がない方もみてもらえます。`, [
+["会社員のリーさんは、月曜日から金曜日まで、朝８時から夜７時まで働いています。リーさんがこのクリニックに行けるのはいつですか。","土曜日の午前","木曜日の午後","日曜日の午前","平日の午後","Hari kerja Lee sibuk sampai pukul 7 malam (klinik tutup 18:30). Minggu libur, Kamis sore juga tutup. Yang tersisa hanya Sabtu pagi."],
+["このクリニックについて、正しいものはどれですか。","予約をしていなくても、みてもらえる。","木曜日は一日中休みだ。","はじめての人も、何も持って行かなくていい。","土曜日は午後もみてもらえる。","予約がない方もみてもらえます = tanpa janji pun tetap dilayani. Kamis hanya libur sore, pasien baru wajib bawa kartu asuransi (保険証), Sabtu hanya pagi."]]),
+];
+
+/* ==========================================================================
+   DEFINISI BAGIAN
+   ========================================================================== */
+const CATS = {
+  kanji:['漢字読み','Cara baca kanji'], hyouki:['表記','Penulisan kanji'],
+  bunmyaku:['文脈規定','Kosakata sesuai konteks'], iikae:['言い換え類義','Parafrase / sinonim'],
+  youhou:['用法','Penggunaan kata'], bunpou:['文法形式','Bentuk tata bahasa'],
+  kumitate:['文の組み立て','Menyusun kalimat (★)'], bunshou:['文章の文法','Tata bahasa dalam teks'],
+  dokkai:['読解','Pemahaman bacaan'],
+};
+const SECTIONS = [
+  ['文字・語彙','Huruf & kosakata',['kanji','hyouki','bunmyaku','iikae','youhou']],
+  ['文法','Tata bahasa',['bunpou','kumitate','bunshou']],
+  ['読解','Membaca',['dokkai']],
+];
+const INSTR = {
+  kanji:['＿＿＿の ことばは ひらがなで どう かきますか。','Bagaimana cara baca kata bergaris bawah dalam hiragana?'],
+  hyouki:['＿＿＿の ことばは どう かきますか。','Bagaimana kata bergaris bawah ditulis dengan kanji?'],
+  bunmyaku:['（　　）に なにを いれますか。','Kata apa yang paling tepat untuk mengisi (　　)?'],
+  iikae:['＿＿＿の ぶんと だいたい おなじ いみの ぶんは どれですか。','Pilih kalimat yang artinya paling mirip dengan bagian bergaris bawah.'],
+  youhou:['つぎの ことばの つかいかたで いちばん いい ものは どれですか。','Pilih kalimat yang menggunakan kata ini dengan benar.'],
+  bunpou:['（　　）に 何を 入れますか。','Pilih bentuk tata bahasa yang tepat untuk (　　).'],
+  kumitate:['＿★＿ に 入る ものは どれですか。','Susun keempat potongan menjadi kalimat, lalu pilih yang masuk di posisi ★.'],
+  bunshou:['文章を 読んで、【１】から【４】に 入る いちばん いい ものを えらんで ください。','Baca teksnya, lalu pilih yang paling tepat untuk bagian kosong yang ditandai.'],
+  dokkai:['つぎの 文章を 読んで、質問に 答えて ください。','Baca teksnya, lalu jawab pertanyaan.'],
+};
+/* Susunan ujian N4 (format resmi sejak Desember 2020):
+   言語知識（文字・語彙） 25 menit: 7+5+8+4+4 = 28 soal
+   言語知識（文法）・読解 55 menit: 13+4+4+3+3+2 = 29 soal */
+const EXAM_SECTIONS = [
+  ['言語知識（文字・語彙）',25,[['kanji',7],['hyouki',5],['bunmyaku',8],['iikae',4],['youhou',4]],[]],
+  ['言語知識（文法）・読解',55,[['bunpou',13],['kumitate',4]],[['bunshou',1],['短文',3],['中文',1],['情報検索',1]]],
+];
+const PACKAGE_COUNT = 5;
+const PACKAGE_SEED = 20261206; // tetap, supaya isi "Paket 1–5" selalu sama
+
+/* ==========================================================================
+   FURIGANA — kanji di atas level N4 diberi furigana (seperti ujian asli).
+   ========================================================================== */
+const FURIGANA = {
+  '予約':'よやく','事故':'じこ','交番':'こうばん','人形':'にんぎょう','今晩':'こんばん',
+  '会議室':'かいぎしつ','会議':'かいぎ','手伝':'てつだ','伝':'つた','佐藤':'さとう',
+  '便利':'べんり','保険証':'ほけんしょう','信':'しん','個':'こ','先輩':'せんぱい',
+  '全然':'ぜんぜん','全部':'ぜんぶ','公園':'こうえん','具合':'ぐあい','切符':'きっぷ',
+  '利用案内':'りようあんない','案内':'あんない','割':'わ','助':'たす','危':'あぶ',
+  '受付':'うけつけ','受':'う','取':'と','合格':'ごうかく','向':'む','呼':'よ',
+  '困':'こま','地震':'じしん','大変':'たいへん','変':'か','夢':'ゆめ','大阪':'おおさか',
+  '天気予報':'てんきよほう','夫':'おっと','失敗':'しっぱい','学生証':'がくせいしょう',
+  '客':'きゃく','家庭料理':'かていりょうり','宿題':'しゅくだい','富士山':'ふじさん',
+  '寝坊':'ねぼう','寝':'ね','寺':'てら','届':'とど','席':'せき','平日':'へいじつ',
+  '座':'すわ','形':'かたち','彼女':'かのじょ','彼':'かれ',
+  '心配':'しんぱい','必要':'ひつよう','忘':'わす','怒':'おこ','悲':'かな','感':'かん',
+  '戻':'もど','才':'さい','払':'はら','投':'な','拾':'ひろ','授業':'じゅぎょう',
+  '散歩':'さんぽ','数学':'すうがく','数':'かず','文化':'ぶんか','文章':'ぶんしょう',
+  '日本語能力試験':'にほんごのうりょくしけん','日記':'にっき','昨日':'きのう',
+  '時給':'じきゅう','晴':'は','最初':'さいしょ','最後':'さいご','本当':'ほんとう',
+  '材料':'ざいりょう','横':'よこ','機械':'きかい','次':'つぎ','歴史':'れきし',
+  '毎晩':'まいばん','決':'き','泣':'な','消':'け','渡':'わた','湯':'ゆ',
+  '点検':'てんけん','燃':'も','牛乳':'ぎゅうにゅう','申':'もう','込':'こ',
+  '一番':'いちばん','番':'ばん','登':'のぼ','皿':'さら','直':'なお','相談':'そうだん',
+  '眠':'ねむ','礼':'れい','祖母':'そぼ','祖父':'そふ','祝日':'しゅくじつ',
+  '神社':'じんじゃ','祭':'まつ','窓':'まど','笑':'わら','管理人':'かんりにん',
+  '約束':'やくそく','細':'ほそ','紹介':'しょうかい','絵':'え','続':'つづ',
+  '緊張':'きんちょう','練習':'れんしゅう','置':'お','美術館':'びじゅつかん','若':'わか',
+  '荷物':'にもつ','落':'お','覚':'おぼ','言葉':'ことば','誕生日':'たんじょうび',
+  '調':'しら','越':'こ','辞書':'じしょ','返':'かえ','週末':'しゅうまつ','遅':'おく',
+  '遊':'あそ','部屋':'へや','部長':'ぶちょう','野球':'やきゅう','鈴木':'すずき',
+  '降':'ふ','階段':'かいだん','階':'かい','難':'むずか','雪':'ゆき','静':'しず',
+  '願':'ねが','飛行機':'ひこうき','飼':'か','高橋':'たかはし',
+};
+const FURI_RE = new RegExp(Object.keys(FURIGANA).sort((a,b)=>b.length-a.length).join('|'),'g');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function furi(s, on){
+  if(!on) return esc(s);
+  let out='', pos=0;
+  s.replace(FURI_RE, (m, off) => {
+    out += esc(s.slice(pos, off)) + `<ruby>${m}<rt>${FURIGANA[m]}</rt></ruby>`;
+    pos = off + m.length; return m;
+  });
+  return out + esc(s.slice(pos));
+}
+/* [[...]] -> garis bawah, ★ -> bintang. Pada 漢字読み, bagian bergaris bawah tanpa furigana. */
+function markup(text, cat, on, marked=true){
+  if(!marked) return furi(text, on);
+  return text.split(/(\[\[.*?\]\]|★)/).map(p => {
+    if(!p) return '';
+    if(p.startsWith('[[') && p.endsWith(']]')) return `<span class="u">${furi(p.slice(2,-2), on && cat!=='kanji')}</span>`;
+    if(p==='★') return '<span class="star">★</span>';
+    return furi(p, on);
+  }).join('');
+}
+
+/* ==========================================================================
+   BANK SOAL
+   ========================================================================== */
+function rows(raw, n){
+  return raw.trim().split('\n').map(l=>l.trim()).filter(l=>l && !l.startsWith('#')).map(l=>{
+    const p = l.split('|').map(s=>s.trim());
+    if(p.length!==n) throw new Error(`Format baris salah (${p.length} kolom): ${l}`);
+    return p;
+  });
+}
+const pad = (n,w) => String(n).padStart(w,'0');
+
+function buildBank(){
+  const bank = [];
+  for(const [cat, raw] of [['kanji',KANJI_YOMI],['hyouki',HYOUKI],['bunmyaku',BUNMYAKU],['iikae',IIKAE],['bunpou',BUNPOU],['youhou',YOUHOU]])
+    rows(raw,6).forEach(([prompt,a,d1,d2,d3,expl],i)=>bank.push({id:`${cat}-${pad(i+1,3)}`,cat,prompt,options:[a,d1,d2,d3],expl}));
+  rows(KUMITATE,5).forEach(([before,fr,after,st,arti],i)=>{
+    const frags = fr.split('/'), star = +st;
+    const slots = Array(4).fill('＿＿＿'); slots[star-1] = '＿★＿';
+    const correct = frags[star-1], others = frags.filter((f,j)=>j!==star-1);
+    const full = before + frags.join('') + after;
+    bank.push({id:`kumitate-${pad(i+1,3)}`, cat:'kumitate', prompt:`${before}　${slots.join('　')}　${after}`,
+      options:[correct,...others],
+      expl:`Kalimat lengkap: ${full}\nUrutan potongan: ${frags.join(' → ')}  (posisi ★ = ${correct})\nArti: ${arti}`});
+  });
+  BUNSHOU_PASSAGES.forEach((ps,b)=>ps.qs.forEach(([a,d1,d2,d3,expl],j)=>{
+    const mark = `【${'１２３４５６'[j]}】`;
+    bank.push({id:`bunshou-${pad(b+1,2)}-${j+1}`, cat:'bunshou', prompt:`${mark} に 入る ものは どれですか。`,
+      options:[a,d1,d2,d3], expl, passage:ps.text, pid:'b'+(b+1), ptitle:ps.title, kind:'bunshou',
+      qno:j+1, qcount:ps.qs.length, mark});
+  }));
+  PASSAGES.forEach((ps,p)=>ps.qs.forEach(([q,a,d1,d2,d3,expl],j)=>{
+    bank.push({id:`dokkai-${pad(p+1,2)}-${j+1}`, cat:'dokkai', prompt:q, options:[a,d1,d2,d3], expl,
+      passage:ps.text, pid:'r'+(p+1), ptitle:ps.title, kind:ps.kind, qno:j+1, qcount:ps.qs.length});
+  }));
+  return bank;
+}
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr, rnd=Math.random){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+const sample = (arr,k) => shuffle(arr.slice()).slice(0, Math.min(k, arr.length));
+const groupKey = q => q.pid ? 'p'+q.pid : q.id;
+
+/* Acak soal; soal bacaan dari teks yang sama tetap bersama & berurutan. */
+function makeSet(pool, n){
+  const groups = new Map();
+  for(const q of pool){const k=groupKey(q); if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(q);}
+  const order = shuffle([...groups.keys()]), out = [];
+  for(const k of order){ if(n && out.length>=n) break; out.push(...groups.get(k)); }
+  return out;
+}
+function groupsByKind(bank){
+  const out = {};
+  for(const q of bank){
+    if(!q.pid) continue;
+    const lst = out[q.kind] || (out[q.kind]=[]);
+    const g = lst.find(g=>g[0].pid===q.pid);
+    if(g) g.push(q); else lst.push([q]);
+  }
+  return out;
+}
+let _pools = null;
+function packagePools(bank){
+  if(_pools) return _pools;
+  const rng = mulberry32(PACKAGE_SEED), groups = groupsByKind(bank), pools = {};
+  for(const [, , cats, texts] of EXAM_SECTIONS){
+    for(const [cat,k] of cats){
+      const items = shuffle(bank.filter(q=>q.cat===cat).sort((a,b)=>a.id<b.id?-1:1), rng);
+      pools[cat] = Array.from({length:PACKAGE_COUNT},(_,p)=>Array.from({length:k},(_,j)=>items[(p*k+j)%items.length]));
+    }
+    for(const [kind,k] of texts){
+      const gs = shuffle((groups[kind]||[]).slice().sort((a,b)=>a[0].id<b[0].id?-1:1), rng);
+      pools[kind] = Array.from({length:PACKAGE_COUNT},(_,p)=> gs.length ? Array.from({length:k},(_,j)=>gs[(p*k+j)%gs.length]).flat() : []);
+    }
+  }
+  return _pools = pools;
+}
+/* Kembalikan [daftar soal, daftar bagian]. pkg = null -> paket acak. */
+function makeSimulation(bank, pkg){
+  const pools = pkg ? packagePools(bank) : null, groups = groupsByKind(bank);
+  const items = [], sections = [];
+  for(const [name, minutes, cats, texts] of EXAM_SECTIONS){
+    const start = items.length;
+    for(const [cat,k] of cats) items.push(...(pools ? pools[cat][pkg-1] : sample(bank.filter(q=>q.cat===cat), k)));
+    for(const [kind,k] of texts){
+      if(pools) items.push(...pools[kind][pkg-1]);
+      else for(const g of sample(groups[kind]||[], k)) items.push(...g);
+    }
+    sections.push([name, start, items.length, minutes]);
+  }
+  return [items, sections];
+}
+const shuffledOptions = q => shuffle(q.options.map((t,i)=>[t, i===0]));
+
+/* ==========================================================================
+   PENYIMPANAN
+   ========================================================================== */
+const KEY = 'latihan_jlpt_n4';
+let memOnly = false;
+function loadCfg(){
+  try{ localStorage.setItem(KEY+'_t','1'); localStorage.removeItem(KEY+'_t');
+       const d = JSON.parse(localStorage.getItem(KEY)||'{}'); return d && typeof d==='object' ? d : {}; }
+  catch(e){ memOnly = true; return {}; }
+}
+function saveCfg(){ try{ localStorage.setItem(KEY, JSON.stringify(cfg)); }catch(e){ memOnly = true; } }
+
+/* ==========================================================================
+   APLIKASI
+   ========================================================================== */
+const $ = id => document.getElementById(id);
+const bank = buildBank();
+const byCat = {}; for(const c in CATS) byCat[c] = bank.filter(q=>q.cat===c);
+const cfg = loadCfg();
+if(!cfg.stat || typeof cfg.stat!=='object' || Array.isArray(cfg.stat)) cfg.stat = {};
+if(!Array.isArray(cfg.riwayat)) cfg.riwayat = [];
+if(!cfg.paket || typeof cfg.paket!=='object') cfg.paket = {};
+const ZOOM_STEPS = [0.8,0.9,1,1.1,1.25,1.4,1.6,1.8,2];
+const ui = {theme: cfg.tema==='gelap'?'gelap':'terang', screen:'menu', furi: cfg.furigana!==false,
+            zoom: ZOOM_STEPS.reduce((b,z)=>Math.abs(z-(+cfg.zoom||1))<Math.abs(b-(+cfg.zoom||1))?z:b, 1)};
+const quiz = {items:[],opts:[],answers:[],i:0,mode:'latihan',title:'',deadline:null,timer:null,shownPid:null,sections:[],sec:0,pkg:null};
+let lastResult = null, ignorePop = false;
+const SIM_DESC = makeSimulation(bank,1)[1].map(([n,a,b,m])=>`${n} ${b-a} soal/${m} menit`).join(' → ');
+
+function record(q, ok){
+  const s = cfg.stat[q.id] || (cfg.stat[q.id]=[0,0,-1]);
+  if(ok){s[0]++; s[2]=1;} else {s[1]++; s[2]=0;}
+}
+const reviewItems = () => bank.filter(q=>(cfg.stat[q.id]||[0,0,-1])[2]===0);
+
+/* ---------- tampilan: tema, furigana, zoom ---------- */
+function applyTheme(){
+  const dark = ui.theme==='gelap';
+  document.body.classList.toggle('dark', dark);
+  document.querySelector('meta[name=theme-color]').content = dark ? '#1c1d21' : '#f6f4ef';
+  $('btnTheme').textContent = dark ? '☀ Terang' : '☾ Gelap';
+}
+function toggleTheme(){ ui.theme = ui.theme==='gelap'?'terang':'gelap'; cfg.tema = ui.theme; saveCfg(); applyTheme(); }
+function updateTop(){
+  $('btnFuri').textContent = 'ふりがな ' + (ui.furi?'ON':'OFF');
+  $('zoomLbl').textContent = Math.round(ui.zoom*100)+'%';
+  $('btnZoomOut').disabled = ui.zoom<=ZOOM_STEPS[0];
+  $('btnZoomIn').disabled = ui.zoom>=ZOOM_STEPS[ZOOM_STEPS.length-1];
+}
+function toggleFuri(){
+  ui.furi = !ui.furi; cfg.furigana = ui.furi; saveCfg(); updateTop();
+  if(ui.screen==='quiz' && quiz.items.length) renderQ(true);
+  else if(ui.screen==='result' && lastResult) renderResult(lastResult.rows, lastResult.secScores);
+}
+function setZoom(z){ ui.zoom = z; cfg.zoom = z; document.documentElement.style.fontSize = (16*z)+'px'; updateTop(); saveCfg(); }
+function zoomStep(d){
+  let idx = ZOOM_STEPS.indexOf(ui.zoom); if(idx<0) idx = 2;
+  idx = Math.max(0, Math.min(ZOOM_STEPS.length-1, idx+d));
+  if(ZOOM_STEPS[idx]!==ui.zoom) setZoom(ZOOM_STEPS[idx]);
+}
+
+/* ---------- navigasi layar ---------- */
+function show(name){
+  for(const s of ['menu','quiz','result']) $('scr-'+s).hidden = s!==name;
+  ui.screen = name;
+  $('btnMenu').hidden = name==='menu';
+  $('qnav').hidden = name!=='quiz';
+  if(name!=='menu' && !(history.state && history.state.app)) history.pushState({app:1}, '');
+  window.scrollTo(0,0);
+}
+function goMenu(skip, fromPop){
+  if(!skip && ui.screen==='quiz' && quiz.items.length && quiz.answers.some(a=>a!==null)){
+    if(!confirm('Sesi ini belum selesai. Keluar tanpa melihat hasil?')) return false;
+  }
+  stopTimer(); quiz.items = []; saveCfg(); refreshMenu(); show('menu');
+  if(!fromPop && history.state && history.state.app){ ignorePop = true; history.back(); }
+  return true;
+}
+window.addEventListener('popstate', () => {
+  if(ignorePop){ ignorePop = false; return; }
+  if(ui.screen==='menu') return;
+  if(!goMenu(false, true)) history.pushState({app:1}, '');
+});
+
+/* ---------- MENU ---------- */
+function refreshMenu(){
+  const cnt = cfg.jumlah || '20';
+  let h = `<div class="card"><h2>Latihan per bagian</h2>
+    <p class="sub">Setiap jawaban langsung dinilai dan dilengkapi pembahasan dalam bahasa Indonesia.</p>
+    <label class="sub">Jumlah soal per sesi:<select id="cnt">${['10','20','30','Semua'].map(v=>`<option${v===cnt?' selected':''}>${v}</option>`).join('')}</select></label>`;
+  for(const [jp, idn, cats] of SECTIONS){
+    h += `<div class="sec"><span class="jp">${jp}</span> · ${idn}</div><div class="grid">`;
+    const items = cats.map(c=>[c, CATS[c][0], CATS[c][1], byCat[c].length]);
+    if(cats.length>1) items.push(['ALL:'+jp, 'すべて', 'Campuran semua', cats.reduce((s,c)=>s+byCat[c].length,0)]);
+    for(const [k,j,i,n] of items) h += `<button data-prac="${k}"><span class="jp">${j}</span><br><small>${i} (${n})</small></button>`;
+    h += '</div>';
+  }
+  h += `</div><div class="card"><h2>Simulasi ujian (paket)</h2>
+    <p class="sub">Format resmi N4 tanpa 聴解: ${esc(SIM_DESC)}. Timer terpisah per bagian; nilai &amp; pembahasan di akhir.</p><div class="grid g2">`;
+  for(let p=1; p<=PACKAGE_COUNT+1; p++){
+    const acak = p>PACKAGE_COUNT, sc = cfg.paket[acak?'acak':String(p)];
+    h += `<button data-pkg="${acak?0:p}"><b>${acak?'Paket acak':'Paket '+p}</b><br><small>${sc!=null?'terbaik '+sc+'%':'belum dicoba'}</small></button>`;
+  }
+  const wrong = reviewItems();
+  h += `</div></div><div class="card"><h2>Ulangi yang salah</h2>
+    <p class="sub">${wrong.length?`Ada ${wrong.length} soal yang terakhir kali dijawab salah.`:'Belum ada soal yang salah. Mantap!'}</p>
+    <button id="btnReview" class="accent"${wrong.length?'':' disabled'}>↻ Latih ulang</button></div>`;
+  const done = bank.filter(q=>(cfg.stat[q.id]||[0,0,-1])[2]===1).length;
+  const hist = cfg.riwayat.slice(-6).reverse();
+  h += `<div class="card"><h2>Kemajuan</h2><p>Terakhir dijawab benar: ${done} dari ${bank.length} soal</p>
+    <div class="sub" style="white-space:pre-wrap">${hist.length ? 'Riwayat terakhir:\n' + hist.map(x=>`${esc(x.tgl)} · ${esc(x.judul)}\n   ${x.benar}/${x.total} (${Math.round(100*x.benar/Math.max(1,x.total))}%)`).join('\n') : 'Belum ada riwayat latihan.'}</div>
+    ${memOnly?'<p class="warn">Browser tidak mengizinkan penyimpanan, jadi kemajuan akan hilang saat halaman ditutup.</p>':''}</div>`;
+  $('scr-menu').innerHTML = h;
+}
+$('scr-menu').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.prac) startPractice(b.dataset.prac);
+  else if(b.dataset.pkg!==undefined) startExam(+b.dataset.pkg || null);
+  else if(b.id==='btnReview') startQuiz(makeSet(reviewItems()), 'latihan', 'Ulangi soal yang salah');
+});
+$('scr-menu').addEventListener('change', e => { if(e.target.id==='cnt'){ cfg.jumlah = e.target.value; saveCfg(); } });
+
+function startPractice(key){
+  const v = cfg.jumlah || '20', n = v==='Semua' ? null : +v;
+  let pool, title;
+  if(key.startsWith('ALL:')){
+    const sec = key.slice(4), cats = SECTIONS.find(s=>s[0]===sec)[2];
+    pool = cats.flatMap(c=>byCat[c]); title = `${sec} · campuran`;
+  } else { pool = byCat[key]; title = `${CATS[key][0]} · ${CATS[key][1]}`; }
+  startQuiz(makeSet(pool, n), 'latihan', title);
+}
+function startExam(p){
+  const [items, sections] = makeSimulation(bank, p);
+  startQuiz(items, 'simulasi', p ? `Paket ${p}` : 'Paket acak', sections, p);
+}
+
+/* ---------- KUIS ---------- */
+function startQuiz(items, mode, title, sections, pkg=null){
+  if(!items.length){ alert('Belum ada soal untuk bagian ini.'); return; }
+  stopTimer();
+  if(!sections) sections = [[title, 0, items.length, null]];
+  Object.assign(quiz, {items, opts:items.map(shuffledOptions), answers:items.map(()=>null), i:0, mode, title,
+                       shownPid:null, sections, sec:0, pkg});
+  $('btnPrev').hidden = mode!=='simulasi';
+  $('btnEnd').textContent = mode==='simulasi' ? 'Selesai & nilai' : 'Selesai';
+  $('qTimer').textContent = '';
+  show('quiz');
+  if(mode==='simulasi') startSection(0);
+  renderQ();
+}
+const bounds = () => { const s = quiz.sections[quiz.sec]; return [s[1], s[2]]; };
+const locked = () => quiz.mode==='latihan' && quiz.answers[quiz.i]!==null;
+
+function startSection(n){
+  quiz.sec = n; const [, a, , minutes] = quiz.sections[n];
+  quiz.i = a; quiz.shownPid = null;
+  stopTimer();
+  quiz.deadline = minutes ? Date.now() + minutes*60000 : null;
+  if(quiz.deadline){ tick(); quiz.timer = setInterval(tick, 1000); }
+}
+function finishSection(force=false){
+  const s = quiz.sec;
+  if(s+1 >= quiz.sections.length){ endQuiz(force); return; }
+  const [a,b] = bounds(), nxt = quiz.sections[s+1];
+  if(force) alert(`Waktu bagian ini habis.\nLanjut ke bagian ${s+2}: ${nxt[0]} (${nxt[3]} menit).`);
+  else {
+    const belum = quiz.answers.slice(a,b).filter(x=>x===null).length;
+    if(!confirm((belum?`Masih ada ${belum} soal kosong di bagian ini.\n`:'') +
+      `Lanjut ke bagian ${s+2}: ${nxt[0]} (${nxt[3]} menit)?\nSeperti ujian asli, kamu tidak bisa kembali ke bagian sebelumnya.`)) return;
+  }
+  startSection(s+1); renderQ();
+}
+function tick(){
+  if(quiz.deadline===null) return;
+  const left = Math.floor((quiz.deadline - Date.now())/1000), t = $('qTimer');
+  if(left<=0){
+    t.textContent = '⏱ 00:00'; stopTimer();
+    if(quiz.sec+1 >= quiz.sections.length) alert('Waktu ujian sudah habis. Jawabanmu akan dinilai.');
+    finishSection(true); return;
+  }
+  t.textContent = `⏱ ${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;
+  t.style.color = left<300 ? 'var(--bad)' : 'var(--accent)';
+}
+function stopTimer(){ quiz.deadline = null; if(quiz.timer!==null){ clearInterval(quiz.timer); quiz.timer = null; } }
+document.addEventListener('visibilitychange', () => { if(!document.hidden) tick(); });
+
+function renderQ(keep){
+  const i = quiz.i, q = quiz.items[i], [a] = bounds(), F = ui.furi;
+  let name = `${CATS[q.cat][0]} · ${CATS[q.cat][1]}`;
+  if(q.pid) name += ` — ${q.cat==='bunshou'?'':q.kind}「${q.ptitle}」 (${q.qno}/${q.qcount})`;
+  let head = markup(name, null, F, false);
+  if(quiz.mode==='simulasi'){
+    const sn = quiz.sections[quiz.sec][0];
+    head = `<small>${esc(quiz.title)} · Bagian ${quiz.sec+1}/${quiz.sections.length} ${esc(sn)}</small><br>` + head;
+  }
+  $('qTitle').innerHTML = head;
+  $('instrJp').innerHTML = markup(INSTR[q.cat][0], null, F, false);
+  $('instrId').textContent = INSTR[q.cat][1];
+  const pe = $('passage');
+  if(q.passage){
+    const same = quiz.shownPid===q.pid, st = pe.scrollTop;
+    let html = markup(q.passage, q.cat, F, false);
+    if(q.mark) html = html.replace(q.mark, `<span class="cur">${q.mark}</span>`);
+    pe.innerHTML = html; pe.hidden = false; quiz.shownPid = q.pid;
+    const c = pe.querySelector('.cur');
+    pe.scrollTop = c ? Math.max(0, c.offsetTop - pe.clientHeight/3) : (same ? st : 0);
+  } else { pe.hidden = true; quiz.shownPid = null; }
+  const qe = $('question');
+  qe.className = 'question jp' + (q.cat==='youhou' ? ' big' : '');
+  qe.innerHTML = markup(q.prompt, q.cat, F, true);
+  renderOptions();
+  $('fb').hidden = true;
+  if(quiz.mode==='latihan' && quiz.answers[i]!==null) showFeedback();
+  updateNav(); drawBar();
+  if(!keep) window.scrollTo(0,0);
+}
+function renderOptions(){
+  const i = quiz.i, a = quiz.answers[i], q = quiz.items[i], lock = locked();
+  const useF = ui.furi && q.cat!=='hyouki';   // pilihan 表記 adalah jawaban kanji
+  $('opts').innerHTML = quiz.opts[i].map(([t,ok],k) => {
+    let cls = 'opt jp', mark = '';
+    if(lock){ if(ok){cls+=' ok'; mark=' ✔';} else if(k===a){cls+=' bad'; mark=' ✘';} else cls+=' dim'; }
+    else if(quiz.mode==='simulasi' && k===a) cls += ' sel';
+    return `<button class="${cls}" data-k="${k}"${lock?' disabled':''}><span class="n">${k+1}.</span>${markup(t,q.cat,useF,false)}${mark}</button>`;
+  }).join('');
+}
+$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if(b) choose(+b.dataset.k); });
+
+function choose(k){
+  if(ui.screen!=='quiz' || !quiz.items.length) return;
+  const i = quiz.i;
+  if(quiz.mode==='latihan'){
+    if(quiz.answers[i]!==null) return;
+    quiz.answers[i] = k;
+    record(quiz.items[i], quiz.opts[i][k][1]); saveCfg();
+    renderOptions(); showFeedback();
+    $('fb').scrollIntoView({behavior:'smooth', block:'nearest'});
+  } else { quiz.answers[i] = k; renderOptions(); }
+  updateNav(); drawBar();
+}
+function showFeedback(){
+  const i = quiz.i, q = quiz.items[i], a = quiz.answers[i], ok = quiz.opts[i][a][1];
+  const ci = quiz.opts[i].findIndex(o=>o[1]), st = $('fbStatus');
+  if(ok){ st.textContent = '✔ Benar!'; st.style.color = 'var(--ok)'; }
+  else { st.textContent = `✘ Kurang tepat — jawaban benar: ${ci+1}. ${quiz.opts[i][ci][0]}`; st.style.color = 'var(--bad)'; }
+  $('fbText').textContent = q.expl;
+  $('fb').hidden = false;
+}
+function updateNav(){
+  const i = quiz.i, [a,b] = bounds(), last = quiz.sec===quiz.sections.length-1, nb = $('btnNext');
+  nb.textContent = i===b-1 ? (last ? 'Lihat hasil ▶' : 'Selesai bagian ▶') : 'Berikutnya ▶';
+  let prog = `Soal ${i-a+1} / ${b-a}`;
+  if(quiz.mode==='latihan') nb.disabled = quiz.answers[i]===null;
+  else {
+    nb.disabled = false; $('btnPrev').disabled = i<=a;
+    prog += ` · terjawab ${quiz.answers.slice(a,b).filter(x=>x!==null).length}`;
+  }
+  $('qProg').textContent = prog;
+}
+function drawBar(){
+  const n = quiz.items.length || 1, done = quiz.answers.filter(a=>a!==null).length;
+  $('barFill').style.width = (100*done/n) + '%';
+}
+function nextQ(){
+  if(ui.screen!=='quiz' || !quiz.items.length) return;
+  const i = quiz.i;
+  if(quiz.mode==='latihan' && quiz.answers[i]===null) return;
+  const [, b] = bounds();
+  if(i < b-1){ quiz.i++; renderQ(); }
+  else if(quiz.mode==='simulasi') finishSection();
+  else endQuiz();
+}
+function prevQ(){
+  if(quiz.mode==='simulasi' && quiz.items.length && quiz.i > bounds()[0]){ quiz.i--; renderQ(); }
+}
+$('btnNext').onclick = nextQ;
+$('btnPrev').onclick = prevQ;
+$('btnEnd').onclick = () => endQuiz();
+
+function endQuiz(force=false){
+  if(!quiz.items.length) return;
+  const ans = quiz.answers, answered = ans.filter(a=>a!==null).length;
+  if(quiz.mode==='simulasi' && !force){
+    const belum = ans.length - answered;
+    if(!confirm((belum?`Masih ada ${belum} soal yang belum dijawab (dihitung salah).\n`:'') + 'Selesaikan simulasi dan lihat nilai?')) return;
+  }
+  if(quiz.mode==='latihan' && answered===0){ goMenu(true); return; }
+  stopTimer();
+  const rows = [];
+  quiz.items.forEach((q,idx) => {
+    const a = ans[idx], opts = quiz.opts[idx];
+    if(quiz.mode==='latihan' && a===null) return;
+    const correct = opts.find(o=>o[1])[0], ok = a!==null && opts[a][1];
+    if(quiz.mode==='simulasi') record(q, ok);
+    rows.push({q, mine: a!==null ? opts[a][0] : null, correct, ok});
+  });
+  const benar = rows.filter(r=>r.ok).length, secScores = [];
+  if(quiz.mode==='simulasi'){
+    for(const [name,a,b] of quiz.sections) secScores.push([name, rows.slice(a,b).filter(r=>r.ok).length, b-a]);
+    const key = quiz.pkg ? String(quiz.pkg) : 'acak', pct = Math.round(100*benar/Math.max(1,rows.length));
+    cfg.paket[key] = Math.max(pct, cfg.paket[key] || 0);
+  }
+  const d = new Date(), p2 = n => String(n).padStart(2,'0');
+  cfg.riwayat.push({tgl:`${p2(d.getDate())}-${p2(d.getMonth()+1)} ${p2(d.getHours())}:${p2(d.getMinutes())}`,
+                    judul:quiz.title, benar, total:rows.length});
+  cfg.riwayat = cfg.riwayat.slice(-50);
+  saveCfg();
+  quiz.items = [];
+  renderResult(rows, secScores);
+  show('result');
+}
+
+/* ---------- HASIL ---------- */
+function renderResult(rows, secScores){
+  lastResult = {rows, secScores};
+  const total = rows.length, benar = rows.filter(r=>r.ok).length, pct = Math.round(100*benar/Math.max(1,total));
+  $('resScore').textContent = `${benar} / ${total}  (${pct}%)`;
+  const pesan = pct>=80 ? 'Bagus sekali! Pertahankan, ya.' : pct>=60 ? 'Lumayan! Pelajari lagi pembahasan soal yang salah di bawah.' : 'Tetap semangat! Ulangi bagian ini sampai makin lancar.';
+  $('resSub').textContent = `${quiz.title} · ${pesan}`;
+  const parts = [];
+  for(const c in CATS){ const rs = rows.filter(r=>r.q.cat===c); if(rs.length) parts.push(`${CATS[c][0]} ${rs.filter(r=>r.ok).length}/${rs.length}`); }
+  let info = parts.join('  ·  ');
+  if(secScores && secScores.length){
+    const est = Math.round(120*benar/Math.max(1,total));
+    info = secScores.map(([n,ok,t])=>`${n} ${ok}/${t}`).join('\n') + '\n' + info +
+           `\n\nPerkiraan skor 言語知識・読解: ${est} / 120 (batas minimum bagian ini: 38). `;
+    const need = Math.max(19, 90-est);
+    if(est<38) info += 'Masih di bawah batas minimum, jadi belum lulus meskipun 聴解 bagus. Terus berlatih!';
+    else if(need<=60) info += `Untuk lulus (total ≥ 90/180), bagian 聴解 perlu minimal ${need}/60 (batas minimum 聴解 sendiri 19).`;
+    else info += 'Total belum cukup untuk lulus meskipun 聴解 sempurna.';
+    info += '\n*Perkiraan kasar: skor JLPT asli memakai penskalaan, bukan persentase langsung.';
+  }
+  $('resBreak').textContent = info;
+  const wrong = rows.filter(r=>!r.ok);
+  $('review').innerHTML = wrong.length ? wrong.map(r => {
+    let h = `【${CATS[r.q.cat][0]}】 `; if(r.q.pid) h += `「${r.q.ptitle}」 `;
+    return `<div class="rv"><div class="rvh jp">${markup(h,null,ui.furi,false)}${markup(r.q.prompt,null,ui.furi,true)}</div>
+      <div class="bad jp">Jawabanmu: ${esc(r.mine ?? '(tidak dijawab)')}</div>
+      <div class="ok jp">Jawaban benar: ${esc(r.correct)}</div>
+      <div class="expl">${esc(r.q.expl)}</div></div>`;
+  }).join('') : '<div class="ok">★ Semua jawaban benar. Hebat!</div>';
+  const wrongItems = makeSet(wrong.map(r=>r.q));
+  $('btnRetry').disabled = !wrong.length;
+  $('btnRetry').onclick = () => startQuiz(wrongItems, 'latihan', 'Ulangi yang salah');
+}
+$('btnHome').onclick = () => goMenu();
+
+/* ---------- tombol atas & keyboard ---------- */
+$('btnMenu').onclick = () => goMenu();
+$('btnTheme').onclick = toggleTheme;
+$('btnFuri').onclick = toggleFuri;
+$('btnZoomIn').onclick = () => zoomStep(1);
+$('btnZoomOut').onclick = () => zoomStep(-1);
+document.addEventListener('keydown', e => {
+  if(e.target.tagName==='SELECT') return;
+  if(e.key==='F2'){ e.preventDefault(); toggleTheme(); return; }
+  if(e.key==='F3'){ e.preventDefault(); toggleFuri(); return; }
+  if(e.ctrlKey && (e.key==='+' || e.key==='=')){ e.preventDefault(); zoomStep(1); return; }
+  if(e.ctrlKey && e.key==='-'){ e.preventDefault(); zoomStep(-1); return; }
+  if(e.ctrlKey && e.key==='0'){ e.preventDefault(); setZoom(1); return; }
+  if(ui.screen!=='quiz' || !quiz.items.length) return;
+  if(['1','2','3','4'].includes(e.key)) choose(+e.key-1);
+  else if(e.key==='Enter'){ e.preventDefault(); nextQ(); }
+  else if(e.key==='ArrowRight' && quiz.mode==='simulasi') nextQ();
+  else if(e.key==='ArrowLeft') prevQ();
+});
+
+/* ---------- mulai ---------- */
+applyTheme();
+document.documentElement.style.fontSize = (16*ui.zoom)+'px';
+updateTop();
+refreshMenu();
+show('menu');
+</script>
+</body>
+</html>
